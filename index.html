@@ -1,814 +1,1514 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VideoKu — Website Video Profesional</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0f0d;--panel:#0e1512;--card:#121b16;--card2:#0f1713;--ln:#20342a;--ln2:#2c4638;
---tx:#eaf3ee;--mu:#93a89c;--em:#10b981;--te:#19d3a5;--gold:#f2c14e;--red:#ef5b5b;
---grad:linear-gradient(135deg,#10b981,#19d3a5)}
-body{font-family:system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
-h1,h2,h3{font-family:Georgia,'Times New Roman',serif}
-a{text-decoration:none;color:inherit;cursor:pointer}
-img{max-width:100%;display:block}
-.container{max-width:1150px;margin:0 auto;padding:0 20px}
-.mini{color:var(--mu);font-size:12.5px}
-nav{position:sticky;top:0;z-index:100;background:rgba(10,15,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
-.nav-in{display:flex;align-items:center;gap:8px;min-height:64px;flex-wrap:wrap;padding:8px 0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;font-family:Georgia,serif;margin-right:10px}
-.logo .ic{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#04120c;font-size:16px}
-.menu{display:flex;gap:4px;flex-wrap:wrap}
-.menu a{padding:8px 14px;border-radius:10px;color:var(--mu);font-weight:600;font-size:14px}
-.menu a:hover{color:#fff;background:rgba(255,255,255,.06)}
-.menu a.on{color:#fff;background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(25,211,165,.2));box-shadow:inset 0 0 0 1px rgba(16,185,129,.5)}
-.kanan{margin-left:auto;display:flex;gap:8px;align-items:center}
-.badge-save{font-size:11px;font-weight:800;color:var(--te);background:rgba(16,185,129,.1);box-shadow:inset 0 0 0 1px rgba(16,185,129,.4);padding:5px 11px;border-radius:99px;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:11px;font-weight:700;font-size:14px;border:none;cursor:pointer;font-family:inherit;transition:.2s}
-.btn:hover{filter:brightness(1.12)}
-.b-grad{background:var(--grad);color:#04120c;box-shadow:0 5px 16px rgba(16,185,129,.28)}
-.b-gold{background:linear-gradient(135deg,#f2c14e,#e0a52e);color:#1d1503;box-shadow:0 5px 16px rgba(242,193,78,.25)}
-.b-ghost{background:rgba(255,255,255,.05);color:var(--tx);box-shadow:inset 0 0 0 1px var(--ln2)}
-.b-red{background:rgba(239,91,91,.12);color:#ff8a8a;box-shadow:inset 0 0 0 1px rgba(239,91,91,.4)}
-.b-sm{padding:7px 13px;font-size:13px;border-radius:9px}
-.btn.armed{background:var(--red)!important;color:#fff!important}
-.btn.dis{opacity:.4;pointer-events:none}
-.page{display:none}
-.pad{padding:38px 0}
-.ph-head{margin-bottom:26px}
-.ph-head h1{font-size:28px;font-weight:700}
-.ph-head h1 small{color:var(--mu);font-weight:600;font-size:13px;margin-left:10px;font-family:system-ui}
-.ph-head p{color:var(--mu);font-size:14px;margin-top:6px;max-width:660px}
-.ph-line{width:70px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--em));margin-top:12px}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ln);padding:64px 0 54px;text-align:center;
-background:radial-gradient(900px 340px at 50% -80px,rgba(16,185,129,.2),transparent),radial-gradient(700px 300px at 90% 130%,rgba(242,193,78,.1),transparent),linear-gradient(180deg,#0f1712,#0a0f0d)}
-.hero h1{font-size:40px;font-weight:700;line-height:1.25}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero p{color:var(--mu);max-width:600px;margin:14px auto 0;font-size:15.5px}
-.hero .cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.hstats{display:flex;gap:48px;justify-content:center;margin-top:38px;flex-wrap:wrap}
-.hstat .n{font-size:26px;font-weight:700;font-family:Georgia,serif;color:var(--gold)}
-.hstat .l{font-size:11.5px;color:var(--mu);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-.sec-head h2{font-size:21px;font-weight:700}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:38px}
-.toc-c{position:relative;background:var(--card);border-radius:16px;padding:20px 18px 18px;box-shadow:inset 0 0 0 1px var(--ln);display:flex;flex-direction:column;gap:6px;transition:.22s;overflow:hidden}
-.toc-c:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 1px var(--em)}
-.toc-c .tn{position:absolute;top:10px;right:14px;font-family:Georgia,serif;font-size:30px;color:rgba(242,193,78,.22);font-weight:700}
-.toc-c .ti{font-size:26px}
-.toc-c b{font-size:15.5px;font-family:Georgia,serif}
-.toc-c small{color:var(--mu);font-size:12.5px;line-height:1.5}
-.toc-c .ta{margin-top:auto;padding-top:8px;color:var(--em);font-weight:700;font-size:13px}
-.toc-c.gold{background:linear-gradient(160deg,#1a1608,#121b16)}
-.toc-c.gold:hover{box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 1px var(--gold)}
-.toc-c.gold .ta{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln);transition:.22s;display:block}
-.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 1px var(--em)}
-.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#18241d,#101a14);display:grid;place-items:center;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.thumb .ph{font-size:40px;opacity:.25}
-.badge{position:absolute;left:10px;top:10px;background:rgba(10,15,13,.88);padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--gold);box-shadow:inset 0 0 0 1px rgba(242,193,78,.4)}
-.playov{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.2s;background:rgba(10,15,13,.4)}
-.card:hover .playov{opacity:1}
-.playov span{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#04120c}
-.cbody{padding:13px 15px}
-.ctitle{font-weight:700;font-size:14.5px;line-height:1.45}
-.cmeta{margin-top:7px;color:var(--mu);font-size:12.5px;display:flex;gap:12px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.chip{padding:7px 15px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--ln2);color:var(--mu);font-size:13px;font-weight:600}
-.chip:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--em)}
-.kosong{border:1.5px dashed var(--ln2);border-radius:14px;padding:44px 20px;text-align:center;color:var(--mu)}
-.kosong .big{font-size:38px;margin-bottom:8px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
-.inp,.sel,.ta{background:var(--card2);color:var(--tx);border:1px solid var(--ln2);border-radius:11px;padding:11px 14px;font-family:inherit;font-size:14px;outline:none}
-.inp:focus,.sel:focus,.ta:focus{border-color:var(--em)}
-.filters .inp{flex:1;min-width:200px}
-.form{max-width:640px}
-.form label{display:block;font-size:13px;font-weight:700;color:var(--mu);margin:16px 0 7px}
-.form .inp,.form .sel,.form .ta{width:100%}
-.form .ta{min-height:110px;resize:vertical}
-.fileinfo{font-size:12.5px;color:var(--te);margin-top:6px}
-.alert{padding:13px 16px;border-radius:12px;font-size:14px;font-weight:600;margin:0 0 18px;display:none;line-height:1.5}
-.alert.ok{background:rgba(16,185,129,.1);color:#5fe0ac;box-shadow:inset 0 0 0 1px rgba(16,185,129,.4)}
-.alert.no{background:rgba(239,91,91,.1);color:#ff8a8a;box-shadow:inset 0 0 0 1px rgba(239,91,91,.4)}
-/* ═══ TONTON + KONTROL VIDEO ═══ */
-.t-wrap{display:grid;grid-template-columns:1fr 330px;gap:26px;padding:32px 0}
-.player{background:#000;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.player video{width:100%;display:block;aspect-ratio:16/9;background:#000}
-.vctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
-.vctrl .btn{padding:9px 14px}
-.switch{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;font-weight:700;color:var(--mu);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--ln2);border-radius:99px;padding:8px 14px;user-select:none;margin-left:auto}
-.switch input{display:none}
-.switch .sl{width:34px;height:19px;border-radius:99px;background:#22333a;position:relative;transition:.2s;flex:none}
-.switch .sl::after{content:'';position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:50%;background:#8fa3ab;transition:.2s}
-.switch input:checked+.sl{background:rgba(16,185,129,.5)}
-.switch input:checked+.sl::after{left:18px;background:var(--te)}
-.switch input:checked~.sw-t{color:var(--te)}
-.nextup{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(242,193,78,.08));border-radius:13px;padding:12px 15px;box-shadow:inset 0 0 0 1px rgba(16,185,129,.35);margin-bottom:14px}
-.nextup .lb{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--te)}
-.nextup .ti2{font-weight:700;font-size:14px;margin-top:3px;line-height:1.4}
-.t-info h1{font-size:23px;font-weight:700;margin-top:16px}
-.t-meta{margin:10px 0 14px;display:flex;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:13.5px;align-items:center}
-.badge2{background:linear-gradient(135deg,rgba(242,193,78,.14),rgba(16,185,129,.14));color:var(--gold);padding:4px 12px;border-radius:99px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(242,193,78,.4)}
-.desc{background:var(--card);border-radius:13px;padding:16px 18px;color:#c9d8cf;font-size:14px;box-shadow:inset 0 0 0 1px var(--ln);white-space:pre-line}
-.side h3{font-size:15px;margin-bottom:14px;color:var(--mu);font-family:system-ui;font-weight:700}
-.side .card{display:flex;margin-bottom:14px}
-.side .thumb{width:130px;flex:none}
-.side .cbody{padding:10px 12px}
-.side .ctitle{font-size:13px}
-.fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:26px}
-.fitc{background:var(--card);border-radius:15px;padding:24px;box-shadow:inset 0 0 0 1px var(--ln)}
-.fitc .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(242,193,78,.14));margin-bottom:14px}
-.fitc h3{font-size:16px;margin-bottom:8px}
-.fitc p{color:var(--mu);font-size:13.5px}
-.step{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
-.step .no{width:30px;height:30px;flex:none;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px;color:#04120c}
-.loginwrap{min-height:56vh;display:grid;place-items:center;padding:40px 0}
-.login-card{width:100%;max-width:380px;background:var(--card);border-radius:18px;padding:34px 30px;box-shadow:inset 0 0 0 1px var(--ln2),0 20px 50px rgba(0,0,0,.4)}
-.login-card h1{font-size:21px;text-align:center}
-.login-card>p{text-align:center;color:var(--mu);font-size:13px;margin-bottom:18px}
-.adm-top{background:var(--panel);border-bottom:1px solid var(--ln);padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.adm-top .t{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--gold)}
-#admLayout{display:flex;min-height:calc(100vh - 61px)}
-#side{width:250px;flex:none;background:var(--panel);border-right:1px solid var(--ln);padding:20px 14px}
-.side-t{font-family:Georgia,serif;font-size:15px;color:var(--gold);padding:6px 12px 14px;border-bottom:1px solid var(--ln);margin-bottom:12px}
-.side-t small{display:block;font-family:system-ui;color:var(--mu);font-size:11px;font-weight:600;letter-spacing:.5px;margin-top:3px}
-#side a{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:11px;color:var(--mu);font-weight:600;font-size:14px;margin-bottom:4px}
-#side a:hover{color:#fff;background:rgba(255,255,255,.06)}
-#side a.on{color:#fff;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(25,211,165,.18));box-shadow:inset 0 0 0 1px rgba(16,185,129,.45)}
-.side-div{height:1px;background:var(--ln);margin:12px 4px}
-.adm-main{flex:1;min-width:0;padding:30px 26px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:26px}
-.stat{background:var(--card);border-radius:15px;padding:20px;box-shadow:inset 0 0 0 1px var(--ln)}
-.stat .n{font-size:26px;font-weight:700;font-family:Georgia,serif}
-.stat .n.sm{font-size:15px;line-height:1.4;font-family:system-ui;font-weight:700}
-.stat .l{color:var(--mu);font-size:12px;font-weight:600;margin-top:4px}
-.stat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px;background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(242,193,78,.14))}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:26px}
-.chart-box{background:var(--card);border-radius:15px;padding:20px;box-shadow:inset 0 0 0 1px var(--ln)}
-.chart-box h3{font-size:14.5px;margin-bottom:14px;color:#c9d8cf;font-family:system-ui;font-weight:700}
-.chart-box canvas.line{width:100%;height:230px}
-.donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.donut-wrap canvas{width:190px;height:190px;flex:none}
-.legend{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:7px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
-.hbar{display:flex;align-items:center;gap:10px;margin-bottom:11px;font-size:13px}
-.hbar-l{width:170px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c9d8cf}
-.hbar-t{flex:1;height:14px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
-.hbar-f{height:100%;background:linear-gradient(90deg,var(--em),var(--gold));border-radius:99px}
-.hbar-n{width:58px;text-align:right;font-weight:800;color:var(--te);flex:none}
-.pwbox{background:var(--card);border-radius:15px;padding:20px;box-shadow:inset 0 0 0 1px var(--ln);flex:1;min-width:280px}
-.pwbox h3{font-size:14.5px;margin-bottom:12px;font-family:system-ui}
-.pwbox .inp{width:100%;margin-bottom:10px}
-.saveinfo{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(242,193,78,.06));border-radius:15px;padding:16px 20px;box-shadow:inset 0 0 0 1px rgba(16,185,129,.3);font-size:13.5px;color:#bfe8d5;margin-bottom:22px;line-height:1.7}
-.tbl-wrap{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ln)}
-.tbl th{background:#0c130f;text-align:left;padding:12px 14px;font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
-.tbl td{padding:12px 14px;border-top:1px solid var(--ln);font-size:14px;vertical-align:top}
-.tbl tr:hover td{background:rgba(255,255,255,.025)}
-.pill{padding:3px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:rgba(242,193,78,.12);color:var(--gold)}
-.viewn{font-weight:800;color:var(--te)}
-.acts{display:flex;gap:6px}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);background:#0c130f;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 1px var(--ln2);opacity:0;pointer-events:none;transition:.3s;z-index:400;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-#saving{position:fixed;right:14px;bottom:14px;z-index:350;background:#0c130f;color:var(--te);font-size:12px;font-weight:700;padding:9px 14px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 0 0 1px rgba(16,185,129,.4);opacity:0;transition:.3s;pointer-events:none}
-#saving.show{opacity:1}
-footer{border-top:1px solid var(--ln);padding:26px 20px;text-align:center;color:var(--mu);font-size:13px;margin-top:34px}
-@media(max-width:860px){
- .t-wrap{grid-template-columns:1fr}.charts{grid-template-columns:1fr}
- .hero h1{font-size:28px}.hstats{gap:26px}
- #admLayout{flex-direction:column}
- #side{width:100%;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--ln);padding:12px}
- .side-t{display:none}.side-div{display:none}
- #side a{flex:none;margin-bottom:0;white-space:nowrap}
- .adm-main{padding:22px 16px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBEX AI — Pantauan Saham Global, Analisis AI & Simulasi</title>
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-soft: #183d61;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #102336;
+      --muted: #5c7085;
+      --border: #dce4ec;
+      --up: #0f8a5f;
+      --up-bg: #e6f6f0;
+      --down: #c93b3b;
+      --down-bg: #fdecec;
+      --warn: #b4690e;
+      --warn-bg: #fff5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Topbar & Navigation */
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .topbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.82);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* Cards & Layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .grid-3, .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-up {
+      background: var(--up-bg);
+      color: var(--up);
+    }
+
+    .pill-down {
+      background: var(--down-bg);
+      color: var(--down);
+    }
+
+    .pill-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .pill-navy {
+      background: #e7eff7;
+      color: var(--navy);
+    }
+
+    /* Controls & Inputs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .btn {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--navy-soft);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .btn-outline:hover {
+      background: #eef4fa;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .btn-up {
+      background: var(--up);
+      color: #ffffff;
+    }
+
+    .btn-down {
+      background: var(--down);
+      color: #ffffff;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr:hover {
+      background: #f2f7fc;
+    }
+
+    .ticker-link {
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Stat Boxes */
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 4px;
+    }
+
+    /* AI Box & Disclaimer */
+    .ai-box {
+      background: #f3f7fb;
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-top: 10px;
+    }
+
+    .ai-box p + p {
+      margin-top: 8px;
+    }
+
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid #f3d299;
+      color: #6f4207;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.25);
+      z-index: 999;
+      display: none;
+      max-width: 360px;
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      height: 220px;
+      position: relative;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
 </head>
 <body>
 
-<!-- ═══════════ WEBSITE UMUM ═══════════ -->
-<div id="sitePub">
-<nav><div class="container nav-in">
-  <a class="logo" data-go="beranda"><span class="ic">▶</span> VideoKu</a>
-  <div class="menu" id="pubMenu">
-    <a data-go="beranda">🏠 Beranda</a>
-    <a data-go="daftar">🎬 Daftar Video</a>
-    <a data-go="tentang">ℹ️ Tentang</a>
-    <a data-go="dashboard" id="miAdmin" style="display:none">🛠️ Panel Admin</a>
-  </div>
-  <div class="kanan">
-    <span class="badge-save">💾 Auto-Save AKTIF</span>
-    <button class="btn b-gold b-sm" id="btnAuth">🔐 Login Admin</button>
-  </div>
-</div></nav>
-
-<main>
-<!-- BERANDA -->
-<section class="page" id="pg-beranda">
-  <div class="hero"><div class="container">
-    <h1>VideoKu — <em>Nonton dengan Kelas</em> 🎬</h1>
-    <p>Koleksi video Drama, Story, Komedi, dan banyak lagi. Video habis? Otomatis lanjut ke video berikutnya!</p>
-    <div class="cta">
-      <a class="btn b-grad" data-go="daftar">🎥 Mulai Nonton</a>
-      <a class="btn b-ghost" data-go="tentang">ℹ Tentang Situs</a>
-    </div>
-    <div class="hstats">
-      <div class="hstat"><div class="n" id="hVid">0</div><div class="l">Video</div></div>
-      <div class="hstat"><div class="n" id="hViews">0</div><div class="l">Total Ditonton</div></div>
-      <div class="hstat"><div class="n">8</div><div class="l">Kategori</div></div>
-    </div>
-  </div></div>
-  <div class="container" style="padding-top:40px">
-    <div class="sec-head"><h2>📚 Daftar Isi Website</h2><span class="mini">Klik kartu untuk membuka halaman</span></div>
-    <div class="toc" id="tocBox"></div>
-    <div class="sec-head"><h2>🆕 Video Terbaru</h2><a class="btn b-ghost b-sm" data-go="daftar">Lihat Semua →</a></div>
-    <div id="listTerbaru"></div>
-  </div>
-  <div class="container" id="wrapPopuler" style="display:none;padding-top:38px">
-    <div class="sec-head"><h2>🔥 Paling Banyak Ditonton</h2></div>
-    <div class="grid" id="listPopuler"></div>
-  </div>
-  <div class="container" style="padding:38px 20px 44px">
-    <div class="sec-head"><h2>🗂 Jelajahi per Kategori</h2></div>
-    <div class="chips" id="chipKat"></div>
-    <div id="listPerKat"></div>
-  </div>
-</section>
-
-<!-- DAFTAR VIDEO -->
-<section class="page" id="pg-daftar"><div class="container pad">
-  <div class="ph-head">
-    <h1>🎬 Daftar Video <small id="cntDaftar"></small></h1>
-    <p>Cari video favoritmu, filter per kategori, atau urutkan sesuka hati.</p>
-    <div class="ph-line"></div>
-  </div>
-  <form class="filters" id="formDaftar">
-    <input class="inp" id="fq" placeholder="🔍 Cari judul video...">
-    <select class="sel" id="fkat"><option value="">Semua Kategori</option></select>
-    <select class="sel" id="furut"><option value="baru">Terbaru</option><option value="lama">Terlama</option><option value="populer">Terpopuler</option></select>
-    <button class="btn b-grad b-sm">Cari</button>
-  </form>
-  <div id="listDaftar"></div>
-</div></section>
-
-<!-- TONTON -->
-<section class="page" id="pg-tonton"><div class="container" id="tontonWrap"></div></section>
-
-<!-- TENTANG -->
-<section class="page" id="pg-tentang"><div class="container pad">
-  <div class="ph-head">
-    <h1>ℹ️ Tentang VideoKu</h1>
-    <p>Website video dengan sistem terhubung: Admin mengupload → pengunjung menonton → semua tontonan tercatat otomatis di grafik Admin.</p>
-    <div class="ph-line"></div>
-  </div>
-  <div class="saveinfo">💾 <strong>Penyimpanan Otomatis &amp; Permanen:</strong> semua video, statistik, dan pengaturan tersimpan sendiri setiap saat. Refresh halaman, tutup browser, bahkan matikan perangkat — <strong>data TETAP ADA</strong>. Data hanya bisa dihapus <strong>manual</strong> oleh Admin.</div>
-  <div class="fit">
-    <div class="fitc"><div class="ic">▶️</div><h3>Auto-Next &amp; Ulangi</h3><p>Video habis? Otomatis lanjut ke video berikutnya, atau ulangi dari awal. Ada juga tombol next/prev manual.</p></div>
-    <div class="fitc"><div class="ic">🗂</div><h3>8 Kategori</h3><p>Drama, Story, Komedi, Horor, Aksi, Dokumenter, Musik, Lainnya — video rapi per kategori.</p></div>
-    <div class="fitc"><div class="ic">📊</div><h3>Statistik Nyata</h3><p>Setiap tontonan tercatat. Admin melihat grafik harian &amp; video terpopuler.</p></div>
-  </div>
-  <div class="fitc" style="max-width:660px">
-    <h3 style="margin-bottom:14px">🚀 Cara Kerjanya</h3>
-    <div class="step"><div class="no">1</div><div>Admin klik <strong>🔐 Login Admin</strong> (kanan atas), masuk dengan password.</div></div>
-    <div class="step"><div class="no">2</div><div>Di menu <strong>⬆️ Upload Video</strong>, isi judul, deskripsi, kategori &amp; pilih file video.</div></div>
-    <div class="step"><div class="no">3</div><div>Video <strong>langsung tampil</strong> di Beranda &amp; Daftar Video — bisa langsung diputar.</div></div>
-    <div class="step"><div class="no">4</div><div>Video habis → <strong>otomatis next</strong> (atau klik 🔁 Ulangi / ⏭ Next manual). Semua tercatat di Dashboard.</div></div>
-  </div>
-</div></section>
-
-<!-- LOGIN -->
-<section class="page" id="pg-login"><div class="loginwrap"><div class="container"><div class="login-card">
-  <h1>🔐 Login Admin</h1><p>Masuk untuk mengelola video &amp; melihat statistik</p>
-  <div class="alert no" id="loginErr"></div>
-  <form id="formLogin">
-    <input class="inp" type="password" id="loginPass" placeholder="Password admin" required style="width:100%">
-    <br><br><button class="btn b-gold" style="width:100%">Masuk ke Panel Admin →</button>
-  </form>
-  <p class="mini" style="text-align:center;margin-top:16px">Password: <strong>fajri123</strong> (bisa diganti di Dashboard)</p>
-</div></div></div></section>
-</main>
-
-<footer>
-  © <span id="yr"></span> VideoKu — Website Umum &amp; Panel Admin · Data tersimpan otomatis &amp; permanen 💾<br>
-  <small>Refresh / tutup browser tidak menghapus data. Hapus hanya manual via Admin.</small>
-</footer>
-</div>
-
-<!-- ═══════════ PANEL ADMIN ═══════════ -->
-<div id="siteAdm" style="display:none">
-<div class="adm-top">
-  <a class="logo" style="font-size:17px"><span class="ic">▶</span> VideoKu</a>
-  <span class="t">PANEL ADMIN</span>
-  <div class="kanan">
-    <span class="badge-save">💾 Auto-Save AKTIF</span>
-    <a class="btn b-ghost b-sm" data-go="beranda">🌐 Lihat Website Umum</a>
-    <a class="btn b-red b-sm" data-act="logout">🚪 Keluar</a>
-  </div>
-</div>
-<div id="admLayout">
-  <aside id="side">
-    <div class="side-t">📚 Daftar Isi<small>Menu Panel Admin</small></div>
-    <a data-go="dashboard">📊 Dashboard</a>
-    <a data-go="upload">⬆️ Upload Video</a>
-    <a data-go="data">📋 Data Video</a>
-    <div class="side-div"></div>
-    <a data-go="beranda">🌐 Ke Website Umum</a>
-  </aside>
-  <main class="adm-main">
-
-  <!-- DASHBOARD -->
-  <section class="page" id="pg-dashboard">
-    <div class="ph-head"><h1>📊 Dashboard Admin</h1><p>Ringkasan semua aktivitas — angka &amp; grafik terisi otomatis setelah ada video.</p><div class="ph-line"></div></div>
-    <div class="alert ok" id="dashAlert">Semua angka masih 0 — normal, karena belum ada video. Upload video pertama dan semuanya terisi otomatis! 🚀</div>
-    <div class="saveinfo">💾 <strong>Sistem Auto-Save:</strong> setiap upload, edit, hapus, dan tontonan <strong>langsung tersimpan otomatis</strong>. Refresh / tutup browser = data tetap ada. Hanya bisa dihapus manual lewat 🗑 per video atau Reset di bawah.</div>
-    <div class="sec-head"><h2 style="font-size:17px">📚 Daftar Isi Admin</h2></div>
-    <div class="toc" id="admMenu" style="margin-bottom:26px"></div>
-    <div class="stats" id="statBox"></div>
-    <div class="charts">
-      <div class="chart-box"><h3>📈 Penonton 7 Hari Terakhir</h3><canvas class="line" id="chHari"></canvas></div>
-      <div class="chart-box"><h3>🍩 Views per Kategori</h3>
-        <div class="donut-wrap"><canvas id="chKat"></canvas><div class="legend" id="legKat"></div></div>
+  <header>
+    <div class="topbar">
+      <div class="brand" onclick="navigate('beranda')">
+        <span>GLOBEX AI</span>
+        <span class="brand-badge">Global Hub</span>
       </div>
-      <div class="chart-box" style="grid-column:1/-1"><h3>📊 Views per Video (Teratas)</h3><div id="barVideo"></div></div>
+      <nav id="mainNav">
+        <button class="nav-btn active" data-page="beranda" onclick="navigate('beranda')">Pasar Global</button>
+        <button class="nav-btn" data-page="detail" onclick="navigate('detail')">Detail Saham</button>
+        <button class="nav-btn" data-page="simulasi" onclick="navigate('simulasi')">Simulasi Trading</button>
+        <button class="nav-btn" data-page="belajar" onclick="navigate('belajar')">Belajar Saham</button>
+        <button class="nav-btn" data-page="notifikasi" onclick="navigate('notifikasi')">Notifikasi</button>
+      </nav>
     </div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap">
-      <div class="pwbox">
-        <h3>🔑 Ganti Password Admin</h3>
-        <form id="formPass"><input class="inp" type="password" id="pwBaru" placeholder="Password baru (min. 4 karakter)" required>
-        <button class="btn b-ghost b-sm">💾 Simpan Password</button></form>
+  </header>
+
+  <main>
+    <div class="disclaimer">
+      <strong>Catatan Edukasi & Risiko:</strong> Seluruh sinyal arah pergerakan, rekomendasi saham, saran persentase jual/beli, dan simulasi saldo virtual bersifat edukatif berbasis data pasar & analisis AI. Saldo simulasi <strong>tidak dapat ditarik</strong>, dan pergerakan harga saham tidak pernah terjamin 100%.
+    </div>
+
+    <!-- ==================== 1. BERANDA: PASAR GLOBAL ==================== -->
+    <section id="page-beranda" class="page active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Rekomendasi AI Terbaik</span>
+            <span class="pill pill-up">Sinyal Positif</span>
+          </div>
+          <div id="topRecsBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Radar Anomali Volume</span>
+            <span class="pill pill-warn">Silent Accumulation</span>
+          </div>
+          <p class="muted" style="margin-bottom: 10px;">Saham dengan lonjakan volume di atas rata-rata sebelum pergerakan besar:</p>
+          <div id="radarVolumeBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Pencocokan Lintas Negara</span>
+            <span class="pill pill-navy">Cross-Market Twin</span>
+          </div>
+          <p class="muted" style="margin-bottom: 10px;">Alternatif sektor sejenis di bursa lain dengan momentum menarik:</p>
+          <div id="twinFinderBox"></div>
+        </div>
       </div>
-      <div class="pwbox">
-        <h3>⚠️ Zona Bahaya — Hapus Manual</h3>
-        <button class="btn b-red b-sm" id="btnReset">🗑 Reset Semua Data (klik 2x)</button>
-        <p class="mini" style="margin-top:10px">Ini SATU-SATUNYA cara menghapus semua data sekaligus.</p>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Daftar Saham Global (Tanpa Pemisah Negara)</div>
+            <div class="muted">Klik baris atau kode saham untuk membuka profil, laporan, skenario AI, dan kirim alert.</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="simulateMarketTick()">Simulasi Pergerakan Tick</button>
+            <button class="btn btn-sm" onclick="syncFromSheets()">Sinkronkan Google Sheets</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="text" id="searchStockInput" placeholder="Cari kode atau nama saham (contoh: IDX:BBCA, NASDAQ:NVDA, TYO:7203, Toyota)..." oninput="renderMarketTable()" style="flex: 2; min-width: 240px;" />
+          <select id="signalFilter" onchange="renderMarketTable()" style="flex: 1; min-width: 170px;">
+            <option value="ALL">Semua Sinyal AI</option>
+            <option value="NAIK">Sedang / Berpotensi Naik</option>
+            <option value="TURUN">Berpotensi Turun</option>
+            <option value="REKOMENDASI">Direkomendasikan Menguntungkan</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Perusahaan</th>
+                <th>Harga Live</th>
+                <th>Perubahan</th>
+                <th>Rasio Volume</th>
+                <th>Sinyal AI</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="marketTableBody"></tbody>
+          </table>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- UPLOAD -->
-  <section class="page" id="pg-upload">
-    <div class="ph-head"><h1>⬆️ Upload Video Baru</h1><p>Video diupload di sini → <strong>tersimpan otomatis permanen</strong> → langsung tampil &amp; bisa diputar di website umum.</p><div class="ph-line"></div></div>
-    <div class="alert" id="upMsg"></div>
-    <form class="form" id="formUpload">
-      <label>Judul Video *</label><input class="inp" id="upJudul" required placeholder="Contoh: Drama Cinta Episode 1">
-      <label>Deskripsi</label><textarea class="ta" id="upDesc" placeholder="Ceritakan singkat isi video..."></textarea>
-      <label>Kategori *</label><select class="sel" id="upKat"></select>
-      <label>File Video * — MP4 paling disarankan</label><input class="inp" type="file" id="upFile" accept="video/mp4,video/webm,video/ogg,video/quicktime" required>
-      <div class="fileinfo" id="upFileName"></div>
-      <label>Thumbnail / Gambar Sampul (opsional)</label><input class="inp" type="file" id="upThumb" accept="image/*">
-      <br><button class="btn b-grad">🚀 Upload Sekarang</button>
-    </form>
-  </section>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Tambah Kode Saham Dunia Baru</span>
+            <span class="pill pill-navy">Penampung Sheets</span>
+          </div>
+          <p class="muted" style="margin-bottom: 12px;">Masukkan format <code>BURSA:TICKER</code> (contoh: <code>NYSE:KO</code>, <code>HKG:0941</code>, <code>IDX:TLKM</code>). Sistem akan menarik data pasar dan menyusun analisis awal.</p>
+          <div class="form-group">
+            <label for="newTickerInput">Kode Bursa & Saham</label>
+            <input type="text" id="newTickerInput" placeholder="Contoh: NYSE:KO atau IDX:ASII" />
+          </div>
+          <div class="form-group">
+            <label for="newCompanyInput">Nama Perusahaan (Opsional)</label>
+            <input type="text" id="newCompanyInput" placeholder="Contoh: Coca-Cola Co." />
+          </div>
+          <button class="btn" onclick="addNewStock()">Tambahkan ke Daftar Global</button>
+        </div>
 
-  <!-- EDIT -->
-  <section class="page" id="pg-edit">
-    <div class="ph-head"><h1>✏️ Edit Video</h1><div class="ph-line"></div></div>
-    <div class="alert" id="edMsg"></div>
-    <div id="edKosong" style="display:none"></div>
-    <div id="editWrap">
-      <form class="form" id="formEdit">
-        <label>Judul</label><input class="inp" id="edJudul" required>
-        <label>Deskripsi</label><textarea class="ta" id="edDesc"></textarea>
-        <label>Kategori</label><select class="sel" id="edKat"></select>
-        <label>Ganti Thumbnail (opsional)</label><input class="inp" type="file" id="edThumb" accept="image/*">
-        <br><button class="btn b-grad">💾 Simpan Perubahan</button>
-        <a class="btn b-ghost" data-go="data" style="margin-left:8px">Batal</a>
-      </form>
-    </div>
-  </section>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Tempel Hasil Analisis AI ke Penampung</span>
+            <span class="pill pill-navy">Tanpa API</span>
+          </div>
+          <p class="muted" style="margin-bottom: 12px;">Salin data saham dari tabel, proses di AI pilihanmu (Gemini/ChatGPT/dll.), lalu tempel ringkasannya di sini untuk memperbarui rekomendasi utama & mengirim notifikasi.</p>
+          <div class="form-group">
+            <label for="pasteAiInput">Teks Analisis & Rekomendasi dari AI</label>
+            <textarea id="pasteAiInput" rows="3" placeholder="Contoh: Rekomendasi utama hari ini IDX:BBCA dan NASDAQ:NVDA karena volume menguat. Waspadai saham dengan penurunan beruntun..."></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="savePastedAiAnalysis()">Simpan ke Penampung</button>
+            <button class="btn btn-outline" onclick="sendAlert('Rekomendasi AI Terbaru', document.getElementById('pasteAiInput').value || getDefaultAiSummary())">Kirim ke Gmail & WA</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- DATA VIDEO -->
-  <section class="page" id="pg-data">
-    <div class="ph-head"><h1>📋 Data Video <small id="cntData"></small></h1><p>Semua data lengkap dalam 1 tempat: judul, kategori, tanggal, jumlah ditonton, edit &amp; hapus manual.</p><div class="ph-line"></div></div>
-    <form class="filters" id="formData">
-      <input class="inp" id="dq" placeholder="🔍 Cari judul...">
-      <select class="sel" id="dkat"><option value="">Semua Kategori</option></select>
-      <select class="sel" id="durut"><option value="baru">Terbaru</option><option value="lama">Terlama</option><option value="populer">Terbanyak Ditonton</option></select>
-      <button class="btn b-grad b-sm">Filter</button>
-    </form>
-    <div id="listData"></div>
-  </section>
+    <!-- ==================== 2. HALAMAN DETAIL SAHAM ==================== -->
+    <section id="page-detail" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="pill pill-navy" id="detailTickerBadge">IDX:BBCA</span>
+            <h2 class="card-title" id="detailName" style="font-size: 1.4rem; margin-top: 6px;">Bank Central Asia Tbk</h2>
+            <div class="muted" id="detailSector">Keuangan & Perbankan • Mata Uang: IDR</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 1.5rem; font-weight: 800; color: var(--navy);" id="detailPrice">Rp 10.450</div>
+            <div id="detailChange"><span class="pill pill-up">+2.45%</span></div>
+          </div>
+        </div>
 
+        <div class="grid-4" style="margin-bottom: 18px;">
+          <div class="stat-box">
+            <div class="stat-label">Market Cap</div>
+            <div class="stat-val" id="detailMcap">Rp 1.288 T</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">P/E Ratio</div>
+            <div class="stat-val" id="detailPe">23.4x</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Volume / Rata-Rata</div>
+            <div class="stat-val" id="detailVolRatio">1.65x</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sinyal AI</div>
+            <div class="stat-val" id="detailSignal">NAIK</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="card-title" style="margin-bottom: 8px;">Grafik Pergerakan Historis</div>
+            <div class="chart-canvas-wrap">
+              <canvas id="stockChart"></canvas>
+            </div>
+          </div>
+          <div>
+            <div class="card-title" style="margin-bottom: 8px;">Profil Perusahaan & Ringkasan Laporan</div>
+            <div class="ai-box">
+              <p><strong>Profil Bisnis:</strong> <span id="detailProfile"></span></p>
+              <p><strong>Ringkasan Laporan & Fundamental:</strong> <span id="detailReport"></span></p>
+              <p><strong>Analisis Arah & Rekomendasi AI:</strong> <span id="detailAiReason"></span></p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px;">
+              <button class="btn btn-up" onclick="goBuySelectedStock()">Beli di Simulasi</button>
+              <button class="btn btn-outline" onclick="sendDetailAlert()">Kirim Analisis ke Gmail / WA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Generator Skenario "Bagaimana Jika?" (What-If AI)</span>
+          <span class="pill pill-navy">Simulasi Dampak</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-group">
+              <label for="whatIfScenario">Pilih Skenario Makro / Pasar</label>
+              <select id="whatIfScenario" onchange="renderWhatIf()">
+                <option value="rate_up">Suku Bunga Acuan Naik</option>
+                <option value="oil_spike">Harga Energi & Minyak Dunia Melonjak</option>
+                <option value="currency_weak">Nilai Tukar Lokal Melemah Terhadap USD</option>
+                <option value="tech_boom">Adopsi Teknologi & AI Global Meningkat Pesat</option>
+              </select>
+            </div>
+            <p class="muted">Menguji bagaimana profil bisnis dan posisi saham ini merespons perubahan kondisi eksternal sebelum mengambil keputusan.</p>
+          </div>
+          <div class="ai-box" id="whatIfResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SIMULASI TRADING ==================== -->
+    <section id="page-simulasi" class="page">
+      <div class="grid-4" style="margin-bottom: 18px;">
+        <div class="stat-box">
+          <div class="stat-label">Saldo Kas Simulasi (Non-Tarik)</div>
+          <div class="stat-val" id="simCashDisplay">Rp 100.000.000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Nilai Portofolio Saham</div>
+          <div class="stat-val" id="simHoldingsValue">Rp 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Total Ekuitas Simulasi</div>
+          <div class="stat-val" id="simTotalEquity">Rp 100.000.000</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Untung / Rugi Simulasi</div>
+          <div class="stat-val" id="simPnlDisplay">Rp 0 (0.00%)</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Eksekusi Beli / Jual Saham Global</span>
+            <span class="pill pill-warn">Dana Belajar</span>
+          </div>
+          <div class="form-group">
+            <label for="simStockSelect">Pilih Saham Global (Kurs Otomatis ke IDR)</label>
+            <select id="simStockSelect" onchange="updateSimEstimate()"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="simUnitsInput">Jumlah Unit / Lembar</label>
+              <input type="number" id="simUnitsInput" min="1" value="10" oninput="updateSimEstimate()" />
+            </div>
+            <div class="form-group">
+              <label for="simReasonSelect">Alasan Keputusan (Jurnal Psikologi)</label>
+              <select id="simReasonSelect">
+                <option value="Mengikuti Sinyal & Rekomendasi AI">Mengikuti Sinyal & Rekomendasi AI</option>
+                <option value="Lonjakan Volume / Momentum">Lonjakan Volume / Momentum</option>
+                <option value="Fundamental & Valuasi Menarik">Fundamental & Valuasi Menarik</option>
+                <option value="FOMO / Takut Ketinggalan">FOMO / Takut Ketinggalan</option>
+              </select>
+            </div>
+          </div>
+          <div class="muted" id="simEstimateText" style="margin-bottom: 12px;">Estimasi nilai: -</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-up" onclick="executeTrade('BUY')">Beli Saham</button>
+            <button class="btn btn-down" onclick="executeTrade('SELL')">Jual Saham</button>
+            <button class="btn btn-outline btn-sm" onclick="resetSimulation()">Reset Saldo Latihan</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Dokter Portofolio & Saran Persentase AI</span>
+            <span class="pill pill-navy">Evaluasi Posisi</span>
+          </div>
+          <div id="portfolioDoctorBox" class="ai-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Kepemilikan Saham dalam Simulasi</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Unit</th>
+                <th>Harga Beli Avg (IDR)</th>
+                <th>Harga Kini (IDR)</th>
+                <th>Nilai Posisi (IDR)</th>
+                <th>P/L (%)</th>
+                <th>Saran Persentase AI</th>
+              </tr>
+            </thead>
+            <tbody id="holdingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Jurnal Keputusan & Riwayat Transaksi Simulasi</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Aksi</th>
+                <th>Kode</th>
+                <th>Unit</th>
+                <th>Nilai (IDR)</th>
+                <th>Alasan Psikologis</th>
+              </tr>
+            </thead>
+            <tbody id="journalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BELAJAR SAHAM ==================== -->
+    <section id="page-belajar" class="page">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Panduan Praktis Membaca Data & Analisis AI</span>
+          <span class="pill pill-navy">Edukasi</span>
+        </div>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">01 • Rasio Volume</div>
+            <p style="margin-top: 8px; font-size: 0.9rem;">Volume di atas 1.5x rata-rata menunjukkan aktivitas transaksi meningkat. Jika dibarengi kenaikan harga, minat beli cenderung menguat.</p>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">02 • Persentase vs Nominal</div>
+            <p style="margin-top: 8px; font-size: 0.9rem;">Gunakan persentase perubahan (%) saat membandingkan saham lintas mata uang (IDR, USD, JPY, HKD) agar perbandingan kinerja tetap setara.</p>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">03 • Manajemen Persentase</div>
+            <p style="margin-top: 8px; font-size: 0.9rem;">Membagi aksi beli atau jual secara bertahap (misalnya 30% atau 50%) membantu mengontrol risiko bila arah pasar berbalik mendadak.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Gaya Strategi Simulasi (Strategy Mirroring)</span>
+        </div>
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Momentum & Volume</div>
+            <p class="muted" style="margin: 8px 0;">Fokus pada saham dengan kenaikan harga positif dan rasio volume tinggi untuk menangkap pergerakan aktif.</p>
+            <button class="btn btn-sm" onclick="applyStrategyFilter('NAIK')">Lihat Kandidat Momentum</button>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Value & Fundamental</div>
+            <p class="muted" style="margin: 8px 0;">Memperhatikan valuasi P/E yang terukur serta profil bisnis mapan untuk horizon pemantauan lebih panjang.</p>
+            <button class="btn btn-sm" onclick="applyStrategyFilter('REKOMENDASI')">Lihat Kandidat Rekomendasi</button>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">Waspada Koreksi</div>
+            <p class="muted" style="margin: 8px 0;">Memantau saham yang mengalami tekanan harga agar terhindar dari pembelian terburu-buru saat tren melemah.</p>
+            <button class="btn btn-sm btn-outline" onclick="applyStrategyFilter('TURUN')">Lihat Saham Berpotensi Turun</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PENGATURAN NOTIFIKASI ==================== -->
+    <section id="page-notifikasi" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Pengaturan Tujuan Gmail & WhatsApp</span>
+            <span class="pill pill-navy">Apps Script Ready</span>
+          </div>
+          <div class="form-group">
+            <label for="notifEmail">Alamat Gmail Penerima</label>
+            <input type="email" id="notifEmail" placeholder="contoh@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="notifWa">Nomor WhatsApp Penerima (Format Internasional)</label>
+            <input type="text" id="notifWa" placeholder="6281234567890" />
+          </div>
+          <div class="form-group">
+            <label for="appsScriptUrl">URL Webhook Google Apps Script (Opsional untuk Kirim Nyata)</label>
+            <input type="text" id="appsScriptUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="saveNotifConfig()">Simpan Pengaturan</button>
+            <button class="btn btn-outline" onclick="sendAlert('Uji Coba Notifikasi Saham', getDefaultAiSummary())">Kirim Tes Notifikasi</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Riwayat Notifikasi Terkirim</span>
+          </div>
+          <div id="notifLogBox">
+            <p class="muted">Belum ada notifikasi yang dikirim sesi ini.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-</div>
-</div>
 
-<div id="toast"></div>
-<div id="saving">💾 Menyimpan otomatis…</div>
+  <div class="toast" id="toastBox"></div>
 
-<script>
-'use strict';
-/* ════════════════════════════════════════════════════
-   VIDEOKU — Auto-Save Permanen + Pemutar Pintar
-   - Data tersimpan OTOMATIS (IndexedDB, permanen)
-   - Refresh/tutup browser = data tetap ada
-   - Hapus HANYA manual (🗑 klik 2x / Reset Dashboard)
-   - Video habis → AUTO-NEXT ke video berikutnya
-   - Tombol: ⏮ Sebelumnya · 🔁 Ulangi · ⏭ Berikutnya
-   Password bawaan: fajri123
-   ════════════════════════════════════════════════════ */
-const KATEGORI=['Drama','Story','Komedi','Horor','Aksi','Dokumenter','Musik','Lainnya'];
-const WARNA=['#10b981','#19d3a5','#f2c14e','#60a5fa','#a78bfa','#f472b6','#f59e0b','#34d399'];
-const VTipe={mp4:'video/mp4',webm:'video/webm',ogg:'video/ogg',mov:'video/quicktime'};
-let adminPass;try{adminPass=localStorage.getItem('vk_pass')||'fajri123'}catch(e){adminPass='fajri123'}
-let autoNext;try{autoNext=localStorage.getItem('vk_autonext')!=='0'}catch(e){autoNext=true}
+  <script>
+    // Kurs referensi ke IDR (dapat diperbarui dari Google Sheets)
+    const FX_TO_IDR = {
+      IDR: 1,
+      USD: 16200,
+      JPY: 108,
+      HKD: 2080,
+      SGD: 12050,
+      GBP: 20500
+    };
 
-let videos=[],views=[],idc=0,wid=0,isAdmin=false;
-let cur={page:'beranda',params:{}},editId=null,curURL=null,idb=null,wantAutoPlay=false;
+    const INITIAL_STOCKS = [
+      {
+        ticker: "IDX:BBCA",
+        name: "Bank Central Asia Tbk",
+        currency: "IDR",
+        price: 10450,
+        changePct: 2.45,
+        volRatio: 1.65,
+        pe: 23.4,
+        mcap: "Rp 1.288 T",
+        sector: "Perbankan & Jasa Keuangan",
+        signal: "REKOMENDASI",
+        twin: "NASDAQ:JPM",
+        profile: "Salah satu bank swasta terbesar di Indonesia dengan basis dana murah (CASA) yang kuat dan jaringan digital luas.",
+        report: "Pertumbuhan kredit dan pendapatan berbasis biaya tetap terjaga stabil dengan rasio kredit bermasalah pada level rendah.",
+        aiReason: "Kenaikan harga +2.45% disertai volume 1.65x rata-rata menandakan akumulasi positif. Cocok sebagai pilihan utama defensif-pertumbuhan.",
+        history: [9950, 10020, 9980, 10150, 10200, 10450]
+      },
+      {
+        ticker: "NASDAQ:NVDA",
+        name: "NVIDIA Corporation",
+        currency: "USD",
+        price: 142.8,
+        changePct: 3.85,
+        volRatio: 1.92,
+        pe: 46.5,
+        mcap: "$3.49 T",
+        sector: "Semikonduktor & Komputasi AI",
+        signal: "REKOMENDASI",
+        twin: "TYO:8035",
+        profile: "Penyedia utama GPU dan infrastruktur komputasi akselerasi untuk pusat data serta kecerdasan buatan global.",
+        report: "Permintaan infrastruktur data center terus menopang margin laba kotor yang tinggi dan ekspansi pendapatan tahunan.",
+        aiReason: "Momentum penguatan +3.85% dengan volume tinggi menunjukkan minat beli agresif. Perhatikan volatilitas jangka pendek.",
+        history: [131.0, 133.4, 135.2, 134.8, 137.5, 142.8]
+      },
+      {
+        ticker: "TYO:7203",
+        name: "Toyota Motor Corporation",
+        currency: "JPY",
+        price: 2745,
+        changePct: 0.65,
+        volRatio: 2.65,
+        pe: 9.8,
+        mcap: "¥43.2 T",
+        sector: "Otomotif & Mobilitas Global",
+        signal: "NAIK",
+        twin: "IDX:ASII",
+        profile: "Produsen otomotif global dengan keunggulan pada lini kendaraan hybrid serta efisiensi rantai pasok.",
+        report: "Kinerja penjualan hybrid di berbagai kawasan membantu menjaga arus kas operasional meski biaya input berfluktuasi.",
+        aiReason: "Harga naik tipis (+0.65%) namun volume melonjak 2.65x rata-rata—terdeteksi radar akumulasi awal di pasar Jepang.",
+        history: [2680, 2695, 2710, 2705, 2727, 2745]
+      },
+      {
+        ticker: "HKG:0700",
+        name: "Tencent Holdings Ltd.",
+        currency: "HKD",
+        price: 418.0,
+        changePct: -1.76,
+        volRatio: 1.25,
+        pe: 18.2,
+        mcap: "HK$3.88 T",
+        sector: "Platform Digital, Game & Fintech",
+        signal: "TURUN",
+        twin: "NASDAQ:META",
+        profile: "Ekosistem media sosial, pembayaran digital, dan hiburan interaktif berskala besar di Asia.",
+        report: "Segmen iklan dan layanan bisnis tumbuh moderat, sementara tekanan kompetisi pasar menjaga kehati-hatian jangka pendek.",
+        aiReason: "Tertekan -1.76% hari ini. Sebaiknya pantau area dukungan terdekat sebelum masuk posisi baru.",
+        history: [432.0, 429.5, 427.0, 426.5, 425.5, 418.0]
+      },
+      {
+        ticker: "NASDAQ:JPM",
+        name: "JPMorgan Chase & Co.",
+        currency: "USD",
+        price: 238.5,
+        changePct: 1.42,
+        volRatio: 1.38,
+        pe: 12.6,
+        mcap: "$674 B",
+        sector: "Perbankan Global & Investment Banking",
+        signal: "NAIK",
+        twin: "IDX:BBCA",
+        profile: "Lembaga jasa keuangan global dengan skala neraca besar, layanan ritel, korporasi, dan manajemen aset.",
+        report: "Pendapatan bunga bersih dan aktivitas pasar modal memberikan kontribusi solid terhadap profitabilitas kuartalan.",
+        aiReason: "Tren naik terukur (+1.42%) dengan valuasi lebih moderat dibanding saham teknologi berpertumbuhan tinggi.",
+        history: [229.0, 231.2, 230.8, 233.5, 235.2, 238.5]
+      },
+      {
+        ticker: "TYO:8035",
+        name: "Tokyo Electron Ltd.",
+        currency: "JPY",
+        price: 24890,
+        changePct: 2.91,
+        volRatio: 2.15,
+        pe: 24.1,
+        mcap: "¥11.5 T",
+        sector: "Peralatan Pabrikasi Semikonduktor",
+        signal: "REKOMENDASI",
+        twin: "NASDAQ:NVDA",
+        profile: "Pemasok utama mesin pemrosesan wafer semikonduktor untuk produsen chip terkemuka dunia.",
+        report: "Belanja modal pabrik chip global mendukung pesanan peralatan baru pada segmen logika dan memori canggih.",
+        aiReason: "Alternatif sektor semikonduktor lintas negara dengan lonjakan volume 2.15x dan penguatan +2.91%.",
+        history: [23600, 23850, 24010, 23940, 24186, 24890]
+      }
+    ];
 
-const $=s=>document.querySelector(s);
-const $$=s=>document.querySelectorAll(s);
-const h=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const fmt=n=>Number(n||0).toLocaleString('id-ID');
-const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const tglID=iso=>{try{const d=new Date(iso);return d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()}catch(e){return '-'}};
-const dayKey=iso=>{try{const d=new Date(iso);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}catch(e){return ''}};
-const vCount=id=>views.reduce((a,w)=>a+(w.videoId===id?1:0),0);
-const vById=id=>videos.find(v=>v.id===id);
-/* Playlist: urutan upload (Episode 1 → 2 → 3) */
-const playlist=()=>[...videos].sort((a,b)=>a.id-b.id);
+    let state = {
+      stocks: JSON.parse(JSON.stringify(INITIAL_STOCKS)),
+      selectedTicker: "IDX:BBCA",
+      cashIdr: 100000000,
+      initialEquityIdr: 100000000,
+      holdings: {
+        "IDX:BBCA": { units: 2000, avgCostIdr: 10100 }
+      },
+      journal: [
+        {
+          time: "Hari Ini • 09:15",
+          type: "BUY",
+          ticker: "IDX:BBCA",
+          units: 2000,
+          valueIdr: 20200000,
+          reason: "Mengikuti Sinyal & Rekomendasi AI"
+        }
+      ],
+      notif: {
+        email: "",
+        wa: "",
+        scriptUrl: ""
+      },
+      notifLogs: [],
+      customAiSummary: ""
+    };
 
-let toastT=null,saveT=null;
-function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);}
-function indikatorSimpan(){const el=$('#saving');el.classList.add('show');clearTimeout(saveT);saveT=setTimeout(()=>el.classList.remove('show'),1200);}
-function armBtn(b){
-  if(b.dataset.armed==='1')return true;
-  b.dataset.armed='1';b.dataset.old=b.innerHTML;b.innerHTML='Yakin?';b.classList.add('armed');
-  setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.innerHTML=b.dataset.old;b.classList.remove('armed');}},2600);
-  return false;
-}
-
-/* ═══ DATABASE PERMANEN ═══ */
-function idbOpen(){return new Promise((res,rej)=>{
-  const r=indexedDB.open('videoku_final',1);
-  r.onupgradeneeded=e=>{const d=e.target.result;
-    if(!d.objectStoreNames.contains('video'))d.createObjectStore('video',{keyPath:'id'});
-    if(!d.objectStoreNames.contains('views'))d.createObjectStore('views',{keyPath:'id'});};
-  r.onsuccess=e=>res(e.target.result);
-  r.onerror=()=>rej(r.error);
-});}
-function idbAll(st){return new Promise(res=>{const q=idb.transaction(st).objectStore(st).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([]);});}
-function simpan(){
-  if(!idb)return;
-  indikatorSimpan();
-  try{const tx=idb.transaction(['video','views'],'readwrite');
-    const sv=tx.objectStore('video'),sw=tx.objectStore('views');
-    sv.clear();sw.clear();
-    videos.forEach(v=>sv.put({id:v.id,judul:v.judul,desc:v.desc,kategori:v.kategori,thumb:v.thumb,tanggal:v.tanggal,file:v.file}));
-    views.forEach(w=>sw.put(w));
-  }catch(e){toast('⚠️ Gagal menyimpan — buka lewat Chrome/Edge langsung');}
-}
-
-/* ═══ NAVIGASI ═══ */
-function nav(p,params){cur={page:p,params:params||{}};render();window.scrollTo(0,0);}
-function openTonton(id,autoplay){
-  if(!vById(id)){toast('Video tidak ditemukan');return;}
-  views.push({id:++wid,videoId:id,waktu:new Date().toISOString()});
-  simpan();
-  wantAutoPlay=!!autoplay;
-  nav('tonton',{id:id});
-}
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');
-  if(g){e.preventDefault();let p={};try{p=g.dataset.params?JSON.parse(g.dataset.params):{}}catch(x){}nav(g.dataset.go,p);return;}
-  const a=e.target.closest('[data-act]');
-  if(a){e.preventDefault();
-    const act=a.dataset.act;
-    if(act==='open')openTonton(parseInt(a.dataset.id));
-    else if(act==='next'||act==='prev'){
-      const pl=playlist(),idx=pl.findIndex(x=>x.id===parseInt(a.dataset.ref));
-      const tgt=act==='next'?pl[idx+1]:pl[idx-1];
-      if(tgt)openTonton(tgt.id,act==='next');
-      else toast(act==='next'?'Ini video terakhir 🎬':'Ini video pertama 🎬');
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.style.display = "none";
+      }, 3400);
     }
-    else if(act==='replay'){const v=$('#vidEl');if(v){v.currentTime=0;v.play().catch(()=>{});}}
-    else if(act==='del'){if(armBtn(a))hapusVideo(parseInt(a.dataset.id));}
-    else if(act==='logout'){isAdmin=false;toast('Keluar dari Panel Admin');nav('beranda');}
-  }
-});
 
-/* ═══ RENDER UTAMA ═══ */
-function render(){
-  const ADM=['dashboard','upload','data','edit'];
-  if(ADM.includes(cur.page)&&!isAdmin)cur.page='login';
-  const isAdm=ADM.includes(cur.page);
-  $('#sitePub').style.display=isAdm?'none':'block';
-  $('#siteAdm').style.display=isAdm?'block':'none';
-  if(!isAdm){
-    $$('#sitePub .page').forEach(el=>el.style.display='none');
-    const el=$('#pg-'+cur.page);if(el)el.style.display='block';
-    $$('#pubMenu a').forEach(a=>a.classList.toggle('on',a.dataset.go===cur.page||(cur.page==='tonton'&&a.dataset.go==='daftar')));
-    $('#btnAuth').textContent=isAdmin?'Keluar':'🔐 Login Admin';
-    $('#miAdmin').style.display=isAdmin?'block':'none';
-  }else{
-    $$('#siteAdm .page').forEach(el=>el.style.display='none');
-    $('#pg-'+cur.page).style.display='block';
-    $$('#side a[data-go]').forEach(a=>a.classList.toggle('on',a.dataset.go===cur.page));
-  }
-  try{
-    if(cur.page==='beranda')renderBeranda();
-    else if(cur.page==='daftar')renderDaftar();
-    else if(cur.page==='tonton')renderTonton();
-    else if(cur.page==='dashboard')renderDashboard();
-    else if(cur.page==='data')renderData();
-    else if(cur.page==='edit')renderEdit();
-  }catch(e){console.error(e);}
-}
+    function formatPrice(amount, currency) {
+      if (currency === "IDR") {
+        return "Rp " + Math.round(amount).toLocaleString("id-ID");
+      }
+      if (currency === "USD") {
+        return "$" + Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      if (currency === "JPY") {
+        return "¥" + Math.round(amount).toLocaleString("ja-JP");
+      }
+      if (currency === "HKD") {
+        return "HK$" + Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      return `${currency} ${Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+    }
 
-/* ═══ KOMPONEN ═══ */
-function cardHTML(v){
-  const thumb=v.thumb?'<img src="'+v.thumb+'" alt="">':'<div class="ph">▶</div>';
-  return '<a class="card" data-act="open" data-id="'+v.id+'">'+
-    '<div class="thumb">'+thumb+'<span class="badge">'+h(v.kategori)+'</span><span class="playov"><span>▶</span></span></div>'+
-    '<div class="cbody"><div class="ctitle">'+h(v.judul)+'</div>'+
-    '<div class="cmeta"><span>👁 '+fmt(vCount(v.id))+'x</span><span>🗓 '+tglID(v.tanggal)+'</span></div></div></a>';
-}
-function kosong(pesan){
-  return '<div class="kosong"><div class="big">🎬</div><strong>'+h(pesan)+'</strong><br>'+
-  '<small>Data tersimpan otomatis begitu Admin mengupload video.</small><br><br>'+
-  (isAdmin?'<a class="btn b-grad b-sm" data-go="upload">⬆️ Upload Video Sekarang</a>'
-          :'<a class="btn b-gold b-sm" data-go="login">🔐 Login Admin untuk Upload</a>')+'</div>';
-}
-function terapFilter(q){
-  let list=[...videos];
-  if(q.q){const s=String(q.q).toLowerCase();list=list.filter(v=>(v.judul+' '+(v.desc||'')).toLowerCase().includes(s));}
-  if(q.kat)list=list.filter(v=>v.kategori===q.kat);
-  const u=q.urut||'baru';
-  if(u==='lama')list.sort((a,b)=>a.id-b.id);
-  else if(u==='populer')list.sort((a,b)=>vCount(b.id)-vCount(a.id)||b.id-a.id);
-  else list.sort((a,b)=>b.id-a.id);
-  return list;
-}
+    function formatIdr(val) {
+      return "Rp " + Math.round(val).toLocaleString("id-ID");
+    }
 
-/* ═══ BERANDA ═══ */
-function renderBeranda(){
-  $('#hVid').textContent=fmt(videos.length);
-  $('#hViews').textContent=fmt(views.length);
-  const items=[
-    {n:'01',i:'🏠',t:'Beranda',d:'Daftar isi, video terbaru & terpopuler',go:'beranda'},
-    {n:'02',i:'🎬',t:'Daftar Video',d:'Semua video + pencarian & filter kategori',go:'daftar'},
-    {n:'03',i:'ℹ️',t:'Tentang',d:'Fitur auto-next, auto-save & cara kerja',go:'tentang'},
-  ];
-  items.push(isAdmin?{n:'04',i:'🛠️',t:'Panel Admin',d:'Dashboard, Upload & Data Video',go:'dashboard',gold:1}
-                    :{n:'04',i:'🔐',t:'Login Admin',d:'Masuk untuk kelola video & statistik',go:'login',gold:1});
-  $('#tocBox').innerHTML=items.map(c=>
-    '<a class="toc-c'+(c.gold?' gold':'')+'" data-go="'+c.go+'"><span class="tn">'+c.n+'</span><span class="ti">'+c.i+'</span><b>'+c.t+'</b><small>'+c.d+'</small><span class="ta">Buka →</span></a>').join('');
-  const terbaru=[...videos].sort((a,b)=>b.id-a.id).slice(0,8);
-  $('#listTerbaru').innerHTML=terbaru.length?'<div class="grid">'+terbaru.map(cardHTML).join('')+'</div>':kosong('Belum ada video.');
-  const populer=[...videos].sort((a,b)=>vCount(b.id)-vCount(a.id)).filter(v=>vCount(v.id)>0).slice(0,4);
-  $('#wrapPopuler').style.display=populer.length?'block':'none';
-  $('#listPopuler').innerHTML=populer.map(cardHTML).join('');
-  $('#chipKat').innerHTML=KATEGORI.map(k=>'<a class="chip" data-go="daftar" data-params=\'{"kat":"'+k+'"}\'>'+k+'</a>').join('');
-  let html='';
-  KATEGORI.forEach(k=>{
-    const list=videos.filter(v=>v.kategori===k).sort((a,b)=>b.id-a.id).slice(0,4);
-    if(!list.length)return;
-    html+='<div class="sec-head" style="margin-top:36px"><h2>'+k+'</h2><a class="btn b-ghost b-sm" data-go="daftar" data-params=\'{"kat":"'+k+'"}\'>Lihat Semua →</a></div><div class="grid">'+list.map(cardHTML).join('')+'</div>';
-  });
-  $('#listPerKat').innerHTML=html||'<div class="kosong"><div class="big">🗂</div><strong>Belum ada video per kategori.</strong><br><small>Terisi otomatis setelah ada video.</small></div>';
-}
+    function toIdr(price, currency) {
+      const rate = FX_TO_IDR[currency] || 1;
+      return price * rate;
+    }
 
-/* ═══ DAFTAR ═══ */
-function renderDaftar(){
-  const q=cur.params;
-  $('#fq').value=q.q||'';$('#fkat').value=q.kat||'';$('#furut').value=q.urut||'baru';
-  const list=terapFilter(q);
-  $('#cntDaftar').textContent=list.length+' video';
-  $('#listDaftar').innerHTML=list.length?'<div class="grid">'+list.map(cardHTML).join('')+'</div>':kosong('Tidak ada video yang cocok.');
-}
+    function getSignalBadge(signal) {
+      if (signal === "REKOMENDASI") return '<span class="pill pill-up">Direkomendasikan</span>';
+      if (signal === "NAIK") return '<span class="pill pill-up">Naik / Potensi Naik</span>';
+      return '<span class="pill pill-down">Berpotensi Turun</span>';
+    }
 
-/* ═══ TONTON + AUTO-NEXT + ULANGI ═══ */
-function renderTonton(){
-  const id=parseInt(cur.params.id),v=vById(id),w=$('#tontonWrap');
-  if(!v){w.innerHTML=kosong('Video tidak ditemukan atau sudah dihapus.');return;}
-  try{if(curURL)URL.revokeObjectURL(curURL)}catch(e){}
-  curURL=URL.createObjectURL(v.file);
-  const tipe=VTipe[(v.file.name.split('.').pop()||'').toLowerCase()]||'video/mp4';
+    function navigate(pageId) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + pageId).classList.add("active");
 
-  /* Playlist & posisi */
-  const pl=playlist(),idx=pl.findIndex(x=>x.id===id);
-  const prev=pl[idx-1]||null,next=pl[idx+1]||null;
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.page === pageId);
+      });
 
-  /* Rekomendasi sidebar: next dulu, lalu satu kategori, lalu terbaru */
-  let rel=[];
-  if(next)rel.push(next);
-  videos.filter(x=>x.id!==id&&x.kategori===v.kategori&&x.id!==next?.id).sort((a,b)=>b.id-a.id).slice(0,4).forEach(x=>rel.push(x));
-  if(rel.length<5)videos.filter(x=>x.id!==id&&!rel.includes(x)).sort((a,b)=>b.id-a.id).slice(0,5-rel.length).forEach(x=>rel.push(x));
+      if (pageId === "detail") renderDetailPage();
+      if (pageId === "simulasi") renderSimulationPage();
+      if (pageId === "notifikasi") renderNotifPage();
+    }
 
-  w.innerHTML='<div class="t-wrap"><div>'+
-    '<div class="player"><video id="vidEl" controls playsinline preload="metadata"'+(v.thumb?' poster="'+v.thumb+'"':'')+'><source src="'+curURL+'" type="'+tipe+'"></video></div>'+
-    /* ── KONTROL PEMUTAR PINTAR ── */
-    '<div class="vctrl">'+
-      (prev?'<a class="btn b-ghost b-sm" data-act="prev" data-ref="'+id+'">⏮ Sebelumnya</a>':'<span class="btn b-ghost b-sm dis">⏮ Sebelumnya</span>')+
-      '<button class="btn b-ghost b-sm" data-act="replay">🔁 Ulangi</button>'+
-      (next?'<a class="btn b-grad b-sm" data-act="next" data-ref="'+id+'">⏭ Berikutnya: '+h(next.judul.slice(0,18))+' →</a>'
-           :'<span class="btn b-ghost b-sm dis">⏭ Berikutnya</span>')+
-      '<label class="switch"><input type="checkbox" id="tgAuto"'+(autoNext?' checked':'')+'><span class="sl"></span><span class="sw-t">⚡ Auto-Next '+(autoNext?'ON':'OFF')+'</span></label>'+
-    '</div>'+
-    '<div class="t-info"><h1>'+h(v.judul)+'</h1>'+
-    '<div class="t-meta"><span class="badge2">'+h(v.kategori)+'</span><span>👁 '+fmt(vCount(id))+'x ditonton</span><span>🗓 '+tglID(v.tanggal)+'</span><span>🎬 Video '+(idx+1)+' dari '+pl.length+'</span></div>'+
-    (v.desc?'<div class="desc">'+h(v.desc)+'</div>':'')+
-    '</div></div>'+
-    '<div class="side">'+
-    (next?'<div class="nextup"><div class="lb">⏭ SELANJUTNYA OTOMATIS</div><div class="ti2">'+h(next.judul)+'</div></div>':'')+
-    '<h3>Video Lainnya</h3>'+(rel.map(cardHTML).join('')||'<div class="mini">Belum ada video lain.</div>')+'</div></div>';
+    function openDetail(ticker) {
+      state.selectedTicker = ticker;
+      navigate("detail");
+    }
 
-  /* Event pemutar */
-  const vid=$('#vidEl');
-  const tg=$('#tgAuto');
-  tg.addEventListener('change',()=>{
-    autoNext=tg.checked;
-    try{localStorage.setItem('vk_autonext',autoNext?'1':'0')}catch(e){}
-    tg.nextElementSibling; /* noop */
-    tg.parentElement.querySelector('.sw-t').textContent='⚡ Auto-Next '+(autoNext?'ON':'OFF');
-    toast(autoNext?'⚡ Auto-Next AKTIF — video habis langsung lanjut':'Auto-Next dimatikan');
-  });
-  vid.onended=()=>{
-    if(autoNext&&next){toast('▶️ Lanjut ke: '+next.judul);openTonton(next.id,true);}
-    else{vid.currentTime=0;vid.play().catch(()=>{});}
-  };
-  /* Auto-play kalau datang dari auto-next / tombol next */
-  if(wantAutoPlay){wantAutoPlay=false;vid.play().catch(()=>{});}
-}
+    function getDefaultAiSummary() {
+      const recs = state.stocks.filter(s => s.signal === "REKOMENDASI").map(s => `${s.ticker} (+${s.changePct}%)`);
+      const warns = state.stocks.filter(s => s.signal === "TURUN").map(s => `${s.ticker} (${s.changePct}%)`);
+      return `Rekomendasi unggulan: ${recs.join(", ") || "Pantau volume"}. Perhatian pada saham melemah: ${warns.join(", ") || "Tidak ada"}.`;
+    }
 
-/* ═══ DATA VIDEO ═══ */
-function renderData(){
-  const q=cur.params;
-  $('#dq').value=q.q||'';$('#dkat').value=q.kat||'';$('#durut').value=q.urut||'baru';
-  const list=terapFilter(q);
-  $('#cntData').textContent=list.length+' video';
-  if(!list.length){$('#listData').innerHTML=kosong('Belum ada video.');return;}
-  $('#listData').innerHTML='<div class="tbl-wrap"><table class="tbl">'+
-   '<tr><th>#</th><th>Judul</th><th>Kategori</th><th>Tgl Upload</th><th>Ditonton</th><th>Aksi</th></tr>'+
-   list.map((v,i)=>'<tr><td>'+(i+1)+'</td>'+
-     '<td><strong>'+h(v.judul)+'</strong>'+(v.desc?'<br><small class="mini">'+h(v.desc.slice(0,70))+'</small>':'')+'</td>'+
-     '<td><span class="pill">'+h(v.kategori)+'</span></td>'+
-     '<td>'+tglID(v.tanggal)+'</td>'+
-     '<td><span class="viewn">👁 '+fmt(vCount(v.id))+'x</span></td>'+
-     '<td><div class="acts">'+
-       '<a class="btn b-ghost b-sm" data-act="open" data-id="'+v.id+'" title="Tonton">▶</a>'+
-       '<a class="btn b-ghost b-sm" data-go="edit" data-params=\'{"id":'+v.id+'}\' title="Edit">✏️</a>'+
-       '<button class="btn b-red b-sm" data-act="del" data-id="'+v.id+'" title="Hapus manual (klik 2x)">🗑</button>'+
-     '</div></td></tr>').join('')+'</table></div>';
-}
-function hapusVideo(id){
-  const v=vById(id);if(!v)return;
-  videos=videos.filter(x=>x.id!==id);
-  views=views.filter(w=>w.videoId!==id);
-  simpan();toast('Video dihapus permanen 🗑');render();
-}
+    function renderHighlightCards() {
+      const topRecs = state.stocks.filter(s => s.signal === "REKOMENDASI" || s.changePct >= 2).slice(0, 3);
+      document.getElementById("topRecsBox").innerHTML = topRecs.map(s => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openDetail('${s.ticker}')">
+          <div>
+            <strong>${s.ticker}</strong> <span class="muted">• ${s.name}</span>
+            <div class="muted" style="font-size:0.78rem;">${s.aiReason.slice(0, 72)}...</div>
+          </div>
+          <span class="pill pill-up">+${s.changePct.toFixed(2)}%</span>
+        </div>
+      `).join("");
 
-/* ═══ EDIT ═══ */
-function renderEdit(){
-  const v=vById(parseInt(cur.params.id)||editId);
-  $('#editWrap').style.display=v?'block':'none';
-  $('#edKosong').style.display=v?'none':'block';
-  $('#edMsg').style.display='none';
-  if(!v){$('#edKosong').innerHTML=kosong('Video tidak ditemukan.');return;}
-  editId=v.id;
-  $('#edJudul').value=v.judul;$('#edDesc').value=v.desc||'';$('#edKat').value=v.kategori;$('#edThumb').value='';
-}
+      const radar = [...state.stocks].sort((a, b) => b.volRatio - a.volRatio).slice(0, 3);
+      document.getElementById("radarVolumeBox").innerHTML = radar.map(s => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openDetail('${s.ticker}')">
+          <div>
+            <strong>${s.ticker}</strong> <span class="muted">(${formatPrice(s.price, s.currency)})</span>
+          </div>
+          <span class="pill pill-warn">Vol ${s.volRatio.toFixed(2)}x</span>
+        </div>
+      `).join("");
 
-/* ═══ DASHBOARD ═══ */
-function renderDashboard(){
-  $('#admMenu').innerHTML=[
-    {i:'📊',t:'Dashboard',d:'Statistik & grafik penonton',go:'dashboard',n:'01'},
-    {i:'⬆️',t:'Upload Video',d:'Tambah video baru ke website',go:'upload',n:'02'},
-    {i:'📋',t:'Data Video',d:'Semua data dalam 1 tabel lengkap',go:'data',n:'03'},
-  ].map(c=>'<a class="toc-c" data-go="'+c.go+'"><span class="tn">'+c.n+'</span><span class="ti">'+c.i+'</span><b>'+c.t+'</b><small>'+c.d+'</small><span class="ta">Buka →</span></a>').join('');
-  const tv=videos.length,tw=views.length;
-  const sorted=[...videos].sort((a,b)=>vCount(b.id)-vCount(a.id)||b.id-a.id);
-  const pop=sorted[0];
-  $('#dashAlert').style.display=tv?'none':'block';
-  $('#statBox').innerHTML=
-   '<div class="stat"><div class="ic">🎬</div><div class="n">'+fmt(tv)+'</div><div class="l">Total Video</div></div>'+
-   '<div class="stat"><div class="ic">👁</div><div class="n">'+fmt(tw)+'</div><div class="l">Total Ditonton</div></div>'+
-   '<div class="stat"><div class="ic">🗂</div><div class="n">'+KATEGORI.length+'</div><div class="l">Kategori Aktif</div></div>'+
-   '<div class="stat"><div class="ic">⚡</div><div class="n sm">'+(autoNext?'Auto-Next ON':'Auto-Next OFF')+'</div><div class="l">Fitur Pemutar</div></div>'+
-   '<div class="stat"><div class="ic">💾</div><div class="n sm">Auto-Save</div><div class="l">Penyimpanan Permanen</div></div>'+
-   '<div class="stat"><div class="ic">🔥</div><div class="n sm">'+(pop?h(pop.judul.slice(0,26)):'—')+'</div><div class="l">Terpopuler'+(pop?' · '+fmt(vCount(pop.id))+'x':'')+'</div></div>';
-  const labels=[],data=[];
-  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);
-    labels.push(d.getDate()+' '+BLN[d.getMonth()]);
-    const k=dayKey(d.toISOString());
-    data.push(views.filter(w=>dayKey(w.waktu)===k).length);}
-  try{drawLine($('#chHari'),labels,data);}catch(e){}
-  const pk=KATEGORI.map(k=>views.reduce((a,w)=>{const v=vById(w.videoId);return a+(v&&v.kategori===k?1:0)},0));
-  try{drawDoughnut($('#chKat'),pk,WARNA);}catch(e){}
-  $('#legKat').innerHTML=KATEGORI.map((k,i)=>'<div><i style="background:'+WARNA[i]+'"></i>'+k+' · '+fmt(pk[i])+'</div>').join('');
-  const top=sorted.slice(0,8),mx=Math.max(1,...top.map(v=>vCount(v.id)));
-  $('#barVideo').innerHTML=top.length?top.map(v=>{const c=vCount(v.id);
-    return '<div class="hbar"><div class="hbar-l" title="'+h(v.judul)+'">'+h(v.judul)+'</div><div class="hbar-t"><div class="hbar-f" style="width:'+Math.max(2,c/mx*100)+'%"></div></div><div class="hbar-n">'+fmt(c)+'x</div></div>';}).join('')
-   :'<div class="mini">Belum ada video — grafik terisi otomatis setelah upload.</div>';
-}
+      const twins = state.stocks.filter(s => s.twin).slice(0, 3);
+      document.getElementById("twinFinderBox").innerHTML = twins.map(s => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); cursor:pointer;" onclick="openDetail('${s.twin}')">
+          <div>
+            <strong>${s.ticker}</strong> → <strong>${s.twin}</strong>
+          </div>
+          <span class="pill pill-navy">Alternatif</span>
+        </div>
+      `).join("");
+    }
 
-/* ═══ GRAFIK CANVAS ═══ */
-function drawLine(cv,labels,data){
-  const dpr=window.devicePixelRatio||1,W=cv.clientWidth||600,H=cv.clientHeight||230;
-  cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
-  const pad={l:36,r:12,t:12,b:26},mx=Math.max(1,...data);
-  const iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
-  const X=i=>pad.l+(data.length===1?iw/2:i*(iw/(data.length-1)));
-  const Y=v=>pad.t+ih-(v/mx)*ih;
-  c.clearRect(0,0,W,H);c.font='10px sans-serif';c.textAlign='left';
-  for(let i=0;i<=4;i++){const val=mx*i/4,y=Y(val);
-    c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();c.moveTo(pad.l,y);c.lineTo(W-pad.r,y);c.stroke();
-    c.fillStyle='#93a89c';c.fillText(Math.round(val),4,y+3);}
-  c.textAlign='center';c.fillStyle='#93a89c';
-  labels.forEach((L,i)=>c.fillText(L,X(i),H-8));c.textAlign='left';
-  const g=c.createLinearGradient(0,pad.t,0,H);g.addColorStop(0,'rgba(16,185,129,.35)');g.addColorStop(1,'rgba(16,185,129,0)');
-  c.beginPath();c.moveTo(X(0),Y(data[0]));data.forEach((v,i)=>{if(i)c.lineTo(X(i),Y(v));});
-  c.lineTo(X(data.length-1),pad.t+ih);c.lineTo(X(0),pad.t+ih);c.closePath();c.fillStyle=g;c.fill();
-  c.beginPath();data.forEach((v,i)=>{i?c.lineTo(X(i),Y(v)):c.moveTo(X(i),Y(v));});
-  c.strokeStyle='#10b981';c.lineWidth=2.5;c.lineJoin='round';c.stroke();
-  data.forEach((v,i)=>{c.beginPath();c.arc(X(i),Y(v),3.5,0,7);c.fillStyle='#10b981';c.fill();});
-}
-function drawDoughnut(cv,data,colors){
-  const dpr=window.devicePixelRatio||1,W=cv.clientWidth||190,H=cv.clientHeight||190;
-  cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.scale(dpr,dpr);
-  const total=data.reduce((a,b)=>a+b,0),cx=W/2,cy=H/2,R=Math.min(W,H)/2-8,r=R*.58;
-  c.clearRect(0,0,W,H);
-  if(!total){c.beginPath();c.arc(cx,cy,R,0,7);c.arc(cx,cy,r,0,7,true);c.fillStyle='rgba(255,255,255,.06)';c.fill();
-    c.fillStyle='#93a89c';c.font='12px sans-serif';c.textAlign='center';c.fillText('Belum ada data',cx,cy);return;}
-  let a=-Math.PI/2;
-  data.forEach((v,i)=>{if(!v)return;const a2=a+(v/total)*Math.PI*2;
-    c.beginPath();c.arc(cx,cy,R,a,a2);c.arc(cx,cy,r,a2,a,true);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();a=a2;});
-}
+    function renderMarketTable() {
+      const q = (document.getElementById("searchStockInput").value || "").trim().toLowerCase();
+      const filter = document.getElementById("signalFilter").value;
 
-/* ═══ THUMBNAIL ═══ */
-function kecilkanGambar(file){return new Promise((res)=>{
-  const img=new Image();
-  img.onload=()=>{try{
-    const sc=Math.min(1,640/img.width),cv=document.createElement('canvas');
-    cv.width=Math.max(1,Math.round(img.width*sc));cv.height=Math.max(1,Math.round(img.height*sc));
-    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-    res(cv.toDataURL('image/jpeg',.8));}catch(e){res(null)}};
-  img.onerror=()=>res(null);img.src=URL.createObjectURL(file);});}
+      const filtered = state.stocks.filter(s => {
+        const matchText = !q || s.ticker.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q);
+        const matchSignal = filter === "ALL" ||
+          (filter === "NAIK" && (s.signal === "NAIK" || s.signal === "REKOMENDASI")) ||
+          (filter === "TURUN" && s.signal === "TURUN") ||
+          (filter === "REKOMENDASI" && s.signal === "REKOMENDASI");
+        return matchText && matchSignal;
+      });
 
-/* ═══ EVENT ═══ */
- $('#btnAuth').addEventListener('click',()=>{isAdmin?(isAdmin=false,toast('Keluar dari Panel Admin'),nav('beranda')):nav('login');});
- $('#formLogin').addEventListener('submit',e=>{e.preventDefault();
-  if($('#loginPass').value===adminPass){isAdmin=true;$('#loginPass').value='';$('#loginErr').style.display='none';toast('Selamat datang, Admin! 👋');nav('dashboard');}
-  else{$('#loginErr').textContent='❌ Password salah. Coba lagi.';$('#loginErr').style.display='block';}});
- $('#formDaftar').addEventListener('submit',e=>{e.preventDefault();nav('daftar',{q:$('#fq').value.trim(),kat:$('#fkat').value,urut:$('#furut').value});});
- $('#fkat').addEventListener('change',()=>$('#formDaftar').requestSubmit());
- $('#furut').addEventListener('change',()=>$('#formDaftar').requestSubmit());
- $('#formData').addEventListener('submit',e=>{e.preventDefault();nav('data',{q:$('#dq').value.trim(),kat:$('#dkat').value,urut:$('#durut').value});});
- $('#dkat').addEventListener('change',()=>$('#formData').requestSubmit());
- $('#durut').addEventListener('change',()=>$('#formData').requestSubmit());
- $('#upFile').addEventListener('change',()=>{const f=$('#upFile').files[0];$('#upFileName').textContent=f?(f.name+' · '+(f.size/1048576).toFixed(1)+' MB'):'';});
- $('#formUpload').addEventListener('submit',async e=>{e.preventDefault();
-  const msg=$('#upMsg');msg.style.display='none';
-  const show=(t,c)=>{msg.textContent=t;msg.className='alert '+c;msg.style.display='block';};
-  const judul=$('#upJudul').value.trim(),f=$('#upFile').files[0],tf=$('#upThumb').files[0];
-  if(!judul)return show('Judul wajib diisi.','no');
-  if(!f)return show('Pilih file video terlebih dulu.','no');
-  const ext=(f.name.split('.').pop()||'').toLowerCase();
-  if(!VTipe[ext])return show('Format tidak didukung. Gunakan MP4 (disarankan), WebM, OGG, atau MOV.','no');
-  let thumb=null;
-  if(tf){if(!tf.type.startsWith('image/'))return show('Thumbnail harus berupa gambar.','no');thumb=await kecilkanGambar(tf);}
-  const rec={id:++idc,judul:judul,desc:$('#upDesc').value.trim(),kategori:$('#upKat').value,file:f,thumb:thumb,tanggal:new Date().toISOString()};
-  videos.push(rec);simpan();e.target.reset();$('#upFileName').textContent='';
-  show('🎉 Video "'+h(judul)+'" berhasil diupload & tersimpan otomatis permanen! Langsung tampil di Beranda & Daftar Video.','ok');
-  toast('Upload berhasil & tersimpan 💾');
-});
- $('#formEdit').addEventListener('submit',async e=>{e.preventDefault();
-  const v=vById(editId);if(!v)return;
-  const msg=$('#edMsg');
-  v.judul=$('#edJudul').value.trim()||v.judul;v.desc=$('#edDesc').value.trim();v.kategori=$('#edKat').value;
-  const tf=$('#edThumb').files[0];
-  if(tf&&tf.type.startsWith('image/')){const t=await kecilkanGambar(tf);if(t)v.thumb=t;}
-  simpan();msg.textContent='✅ Perubahan tersimpan otomatis.';msg.className='alert ok';msg.style.display='block';
-  toast('Tersimpan 💾');setTimeout(()=>nav('data'),800);
-});
- $('#formPass').addEventListener('submit',e=>{e.preventDefault();
-  const p=$('#pwBaru').value;
-  if(p.length<4)return toast('Password minimal 4 karakter');
-  adminPass=p;try{localStorage.setItem('vk_pass',p)}catch(e){}
-  $('#pwBaru').value='';toast('Password tersimpan permanen ✅');});
- $('#btnReset').addEventListener('click',e=>{e.preventDefault();
-  if(!armBtn(e.currentTarget))return;
-  videos=[];views=[];idc=0;wid=0;simpan();toast('Semua data dihapus manual');render();});
+      document.getElementById("marketTableBody").innerHTML = filtered.map(s => {
+        const isUp = s.changePct >= 0;
+        const pctLabel = `${isUp ? "+" : ""}${s.changePct.toFixed(2)}%`;
+        return `
+          <tr onclick="openDetail('${s.ticker}')">
+            <td><span class="ticker-link">${s.ticker}</span></td>
+            <td>${s.name}</td>
+            <td><strong>${formatPrice(s.price, s.currency)}</strong></td>
+            <td><span class="pill ${isUp ? "pill-up" : "pill-down"}">${pctLabel}</span></td>
+            <td>${s.volRatio.toFixed(2)}x</td>
+            <td>${getSignalBadge(s.signal)}</td>
+            <td onclick="event.stopPropagation();">
+              <button class="btn btn-outline btn-sm" onclick="quickSelectSim('${s.ticker}')">Simulasi</button>
+            </td>
+          </tr>
+        `;
+      }).join("") || `<tr><td colspan="7" class="muted" style="text-align:center; padding:20px;">Saham tidak ditemukan.</td></tr>`;
+    }
 
-/* ═══ INIT ═══ */
-function isiKat(sel,def){sel.innerHTML=KATEGORI.map(k=>'<option'+(k===def?' selected':'')+'>'+k+'</option>').join('');}
- $('#yr').textContent=new Date().getFullYear();
-isiKat($('#fkat'),'');$('#fkat').insertAdjacentHTML('afterbegin','<option value="">Semua Kategori</option>');
-isiKat($('#dkat'),'');$('#dkat').insertAdjacentHTML('afterbegin','<option value="">Semua Kategori</option>');
-isiKat($('#upKat'),KATEGORI[0]);isiKat($('#edKat'),KATEGORI[0]);
-(async()=>{
-  try{
-    idb=await idbOpen();
-    const vs=await idbAll('video'),ws=await idbAll('views');
-    if(vs.length){videos=vs;views=ws;
-      idc=Math.max.apply(null,videos.map(v=>v.id));
-      wid=Math.max.apply(null,views.map(w=>w.id));}
-  }catch(e){toast('⚠️ Penyimpanan tidak tersedia — buka lewat Chrome/Edge langsung');}
-  render();
-})();
-window.addEventListener('beforeunload',()=>{if(idb&&videos.length)simpan();});
-</script>
+    function addNewStock() {
+      const rawTicker = document.getElementById("newTickerInput").value.trim().toUpperCase();
+      const customName = document.getElementById("newCompanyInput").value.trim();
+
+      if (!rawTicker || !rawTicker.includes(":")) {
+        showToast("Gunakan format BURSA:TICKER, contoh IDX:TLKM atau NYSE:KO.");
+        return;
+      }
+
+      if (state.stocks.some(s => s.ticker === rawTicker)) {
+        showToast(`${rawTicker} sudah ada di daftar global.`);
+        openDetail(rawTicker);
+        return;
+      }
+
+      const [exchange, symbol] = rawTicker.split(":");
+      let currency = "USD";
+      let basePrice = 85.4;
+      if (exchange === "IDX") { currency = "IDR"; basePrice = 2850; }
+      else if (exchange === "TYO") { currency = "JPY"; basePrice = 3420; }
+      else if (exchange === "HKG") { currency = "HKD"; basePrice = 68.5; }
+      else if (exchange === "LON") { currency = "GBP"; basePrice = 412; }
+
+      const newStock = {
+        ticker: rawTicker,
+        name: customName || `${symbol} Global Corp (${exchange})`,
+        currency,
+        price: basePrice,
+        changePct: 1.15,
+        volRatio: 1.45,
+        pe: 17.5,
+        mcap: "Data Live Sheets",
+        sector: `Bursa ${exchange} • Pantauan Baru`,
+        signal: "NAIK",
+        twin: "IDX:BBCA",
+        profile: `Emiten terdaftar pada bursa ${exchange} dengan kode ${symbol}. Siap dilengkapi catatan profil laporan lanjutan dari AI.`,
+        report: "Data metrik dasar terhubung ke penampung; tambahkan ringkasan laporan keuangan terbaru melalui panel analisis AI.",
+        aiReason: "Baru ditambahkan ke daftar pantauan global. Pantau pergerakan harga dan rasio volume beberapa sesi ke depan.",
+        history: [basePrice * 0.96, basePrice * 0.97, basePrice * 0.98, basePrice * 0.99, basePrice * 0.988, basePrice]
+      };
+
+      state.stocks.unshift(newStock);
+      document.getElementById("newTickerInput").value = "";
+      document.getElementById("newCompanyInput").value = "";
+      renderAll();
+      showToast(`${rawTicker} ditambahkan ke penampung global.`);
+    }
+
+    function savePastedAiAnalysis() {
+      const text = document.getElementById("pasteAiInput").value.trim();
+      if (!text) {
+        showToast("Tempelkan teks hasil analisis AI terlebih dahulu.");
+        return;
+      }
+      state.customAiSummary = text;
+      showToast("Hasil analisis AI disimpan ke penampung.");
+    }
+
+    function simulateMarketTick() {
+      state.stocks.forEach(s => {
+        const deltaPct = (Math.random() - 0.47) * 1.4;
+        const nextPrice = Math.max(1, s.price * (1 + deltaPct / 100));
+        s.price = s.currency === "IDR" || s.currency === "JPY" ? Math.round(nextPrice) : Number(nextPrice.toFixed(2));
+        s.changePct = Number((s.changePct + deltaPct).toFixed(2));
+        s.volRatio = Number(Math.max(0.6, s.volRatio + (Math.random() - 0.45) * 0.35).toFixed(2));
+        s.history.push(s.price);
+        if (s.history.length > 12) s.history.shift();
+        if (s.changePct >= 2.2) s.signal = "REKOMENDASI";
+        else if (s.changePct <= -1.2) s.signal = "TURUN";
+        else s.signal = "NAIK";
+      });
+      renderAll();
+      if (document.getElementById("page-detail").classList.contains("active")) renderDetailPage();
+      if (document.getElementById("page-simulasi").classList.contains("active")) renderSimulationPage();
+      showToast("Pergerakan pasar diperbarui.");
+    }
+
+    function syncFromSheets() {
+      const url = state.notif.scriptUrl;
+      if (!url) {
+        simulateMarketTick();
+        showToast("Sinkronisasi lokal selesai (masukkan URL Google Apps Script di tab Notifikasi untuk tarik data Sheets langsung).");
+        return;
+      }
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data.stocks) && data.stocks.length) {
+            state.stocks = data.stocks;
+            renderAll();
+            showToast("Data berhasil disinkronkan dari Google Sheets.");
+          }
+        })
+        .catch(() => showToast("Gagal terhubung ke URL Apps Script; menggunakan data tersimpan."));
+    }
+
+    function renderDetailPage() {
+      const stock = state.stocks.find(s => s.ticker === state.selectedTicker) || state.stocks[0];
+      state.selectedTicker = stock.ticker;
+
+      document.getElementById("detailTickerBadge").textContent = stock.ticker;
+      document.getElementById("detailName").textContent = stock.name;
+      document.getElementById("detailSector").textContent = `${stock.sector} • Mata Uang: ${stock.currency}`;
+      document.getElementById("detailPrice").textContent = formatPrice(stock.price, stock.currency);
+
+      const isUp = stock.changePct >= 0;
+      document.getElementById("detailChange").innerHTML = `<span class="pill ${isUp ? "pill-up" : "pill-down"}">${isUp ? "+" : ""}${stock.changePct.toFixed(2)}%</span>`;
+      document.getElementById("detailMcap").textContent = stock.mcap;
+      document.getElementById("detailPe").textContent = stock.pe + "x";
+      document.getElementById("detailVolRatio").textContent = stock.volRatio.toFixed(2) + "x";
+      document.getElementById("detailSignal").textContent = stock.signal;
+      document.getElementById("detailProfile").textContent = stock.profile;
+      document.getElementById("detailReport").textContent = stock.report;
+      document.getElementById("detailAiReason").textContent = stock.aiReason;
+
+      renderWhatIf();
+      drawStockChart(stock);
+    }
+
+    function renderWhatIf() {
+      const stock = state.stocks.find(s => s.ticker === state.selectedTicker) || state.stocks[0];
+      const sc = document.getElementById("whatIfScenario").value;
+      const sectorLower = stock.sector.toLowerCase();
+      let impact = "";
+
+      if (sc === "rate_up") {
+        impact = sectorLower.includes("bank") || sectorLower.includes("keuangan")
+          ? `Jika suku bunga naik, emiten keuangan seperti ${stock.name} berpotensi mendapat dukungan margin bunga, meski pertumbuhan kredit perlu dicermati.`
+          : `Jika suku bunga naik, saham pertumbuhan seperti ${stock.name} dapat menghadapi tekanan valuasi jangka pendek. Pertimbangkan ukuran posisi bertahap.`;
+      } else if (sc === "oil_spike") {
+        impact = sectorLower.includes("otomotif")
+          ? `Lonjakan harga energi dapat memengaruhi biaya logistik dan daya beli konsumen, sementara model efisien energi mendapat perhatian lebih.`
+          : `Kenaikan harga energi global berpotensi memicu inflasi biaya operasional; evaluasi sensitivitas margin ${stock.ticker}.`;
+      } else if (sc === "currency_weak") {
+        impact = stock.currency !== "IDR"
+          ? `Pelemahan mata uang lokal terhadap aset global membuat nilai konversi ${stock.ticker} dalam Rupiah meningkat saat dinilai kembali.`
+          : `Pelemahan mata uang domestik dapat memengaruhi biaya impor atau arus modal asing pada ${stock.ticker}; pantau reaksi volume.`;
+      } else {
+        impact = sectorLower.includes("semikonduktor") || sectorLower.includes("digital")
+          ? `Ekspansi adopsi teknologi dan AI cenderung memperkuat prospek permintaan pada rantai nilai ${stock.name}.`
+          : `Peningkatan efisiensi digital dapat membantu optimalisasi biaya dan layanan pada ${stock.name}.`;
+      }
+
+      document.getElementById("whatIfResult").innerHTML = `<p><strong>Dampak Skenario (${stock.ticker}):</strong> ${impact}</p>`;
+    }
+
+    function drawStockChart(stock) {
+      const canvas = document.getElementById("stockChart");
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width || 500;
+      canvas.height = rect.height || 220;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const data = stock.history;
+      const minVal = Math.min(...data);
+      const maxVal = Math.max(...data);
+      const pad = 28;
+      const w = canvas.width - pad * 2;
+      const h = canvas.height - pad * 2;
+
+      ctx.strokeStyle = "#dce4ec";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad + (h / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(pad, y);
+        ctx.lineTo(pad + w, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#0F2942";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      data.forEach((val, idx) => {
+        const x = pad + (data.length === 1 ? w / 2 : (idx / (data.length - 1)) * w);
+        const ratio = maxVal === minVal ? 0.5 : (val - minVal) / (maxVal - minVal);
+        const y = pad + h - ratio * h;
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = "#5c7085";
+      ctx.font = "12px sans-serif";
+      ctx.fillText(`Min: ${formatPrice(minVal, stock.currency)}`, pad, canvas.height - 6);
+      ctx.fillText(`Max: ${formatPrice(maxVal, stock.currency)}`, pad + 160, canvas.height - 6);
+    }
+
+    function goBuySelectedStock() {
+      document.getElementById("simStockSelect").value = state.selectedTicker;
+      navigate("simulasi");
+      updateSimEstimate();
+    }
+
+    function quickSelectSim(ticker) {
+      document.getElementById("simStockSelect").value = ticker;
+      navigate("simulasi");
+      updateSimEstimate();
+    }
+
+    function populateSimSelect() {
+      const sel = document.getElementById("simStockSelect");
+      const prev = sel.value;
+      sel.innerHTML = state.stocks.map(s =>
+        `<option value="${s.ticker}">${s.ticker} — ${s.name} (${formatPrice(s.price, s.currency)})</option>`
+      ).join("");
+      if (prev && state.stocks.some(s => s.ticker === prev)) sel.value = prev;
+      updateSimEstimate();
+    }
+
+    function updateSimEstimate() {
+      const ticker = document.getElementById("simStockSelect").value;
+      const units = Math.max(1, parseInt(document.getElementById("simUnitsInput").value || "1", 10));
+      const stock = state.stocks.find(s => s.ticker === ticker) || state.stocks[0];
+      const estIdr = toIdr(stock.price, stock.currency) * units;
+      document.getElementById("simEstimateText").textContent =
+        `Estimasi nilai ${units} unit ${stock.ticker}: ${formatIdr(estIdr)} (Harga satuan: ${formatPrice(stock.price, stock.currency)})`;
+    }
+
+    function executeTrade(side) {
+      const ticker = document.getElementById("simStockSelect").value;
+      const units = parseInt(document.getElementById("simUnitsInput").value || "0", 10);
+      const reason = document.getElementById("simReasonSelect").value;
+      const stock = state.stocks.find(s => s.ticker === ticker);
+
+      if (!stock || units <= 0) {
+        showToast("Masukkan jumlah unit yang valid.");
+        return;
+      }
+
+      const unitPriceIdr = toIdr(stock.price, stock.currency);
+      const totalValueIdr = unitPriceIdr * units;
+      const currentPos = state.holdings[ticker] || { units: 0, avgCostIdr: 0 };
+
+      if (side === "BUY") {
+        if (totalValueIdr > state.cashIdr) {
+          showToast("Saldo kas simulasi tidak mencukupi.");
+          return;
+        }
+        const newUnits = currentPos.units + units;
+        const newAvg = ((currentPos.units * currentPos.avgCostIdr) + totalValueIdr) / newUnits;
+        state.cashIdr -= totalValueIdr;
+        state.holdings[ticker] = { units: newUnits, avgCostIdr: newAvg };
+      } else {
+        if (currentPos.units < units) {
+          showToast("Jumlah unit yang dijual melebihi kepemilikan simulasi.");
+          return;
+        }
+        const remUnits = currentPos.units - units;
+        state.cashIdr += totalValueIdr;
+        if (remUnits === 0) delete state.holdings[ticker];
+        else state.holdings[ticker] = { units: remUnits, avgCostIdr: currentPos.avgCostIdr };
+      }
+
+      state.journal.unshift({
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+        type: side,
+        ticker,
+        units,
+        valueIdr: totalValueIdr,
+        reason
+      });
+
+      renderSimulationPage();
+      showToast(`${side === "BUY" ? "Pembelian" : "Penjualan"} ${units} unit ${ticker} tercatat.`);
+    }
+
+    function resetSimulation() {
+      state.cashIdr = 100000000;
+      state.initialEquityIdr = 100000000;
+      state.holdings = {};
+      state.journal = [];
+      renderSimulationPage();
+      showToast("Saldo simulasi direset ke Rp 100.000.000.");
+    }
+
+    function getAiPercentageAdvice(pnlPct, signal) {
+      if (pnlPct >= 5) return "Jual bertahap 30%–50% untuk mengamankan profit, tahan sisanya";
+      if (pnlPct <= -4 || signal === "TURUN") return "Batasi risiko: evaluasi jual 25%–50% atau pasang batas disiplin";
+      if (signal === "REKOMENDASI") return "Pertahankan posisi atau tambah 15%–25% secara bertahap";
+      return "Tahan & pantau pergerakan volume berikutnya";
+    }
+
+    function renderSimulationPage() {
+      populateSimSelect();
+
+      let holdingsVal = 0;
+      const rowsHtml = Object.entries(state.holdings).map(([ticker, pos]) => {
+        const stock = state.stocks.find(s => s.ticker === ticker);
+        const nowIdr = stock ? toIdr(stock.price, stock.currency) : pos.avgCostIdr;
+        const valIdr = nowIdr * pos.units;
+        holdingsVal += valIdr;
+        const pnlPct = pos.avgCostIdr > 0 ? ((nowIdr - pos.avgCostIdr) / pos.avgCostIdr) * 100 : 0;
+        const advice = getAiPercentageAdvice(pnlPct, stock ? stock.signal : "NAIK");
+
+        return `
+          <tr>
+            <td><strong>${ticker}</strong></td>
+            <td>${pos.units.toLocaleString("id-ID")}</td>
+            <td>${formatIdr(pos.avgCostIdr)}</td>
+            <td>${formatIdr(nowIdr)}</td>
+            <td><strong>${formatIdr(valIdr)}</strong></td>
+            <td><span class="pill ${pnlPct >= 0 ? "pill-up" : "pill-down"}">${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(2)}%</span></td>
+            <td>${advice}</td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("holdingsTableBody").innerHTML = rowsHtml ||
+        `<tr><td colspan="7" class="muted" style="text-align:center; padding:18px;">Belum ada posisi aktif. Gunakan form di atas untuk membeli saham global.</td></tr>`;
+
+      const totalEquity = state.cashIdr + holdingsVal;
+      const diffIdr = totalEquity - state.initialEquityIdr;
+      const diffPct = (diffIdr / state.initialEquityIdr) * 100;
+
+      document.getElementById("simCashDisplay").textContent = formatIdr(state.cashIdr);
+      document.getElementById("simHoldingsValue").textContent = formatIdr(holdingsVal);
+      document.getElementById("simTotalEquity").textContent = formatIdr(totalEquity);
+
+      const pnlEl = document.getElementById("simPnlDisplay");
+      pnlEl.textContent = `${diffIdr >= 0 ? "+" : ""}${formatIdr(diffIdr)} (${diffPct >= 0 ? "+" : ""}${diffPct.toFixed(2)}%)`;
+      pnlEl.style.color = diffIdr >= 0 ? "var(--up)" : "var(--down)";
+
+      const fomoCount = state.journal.filter(j => j.reason.includes("FOMO")).length;
+      const posCount = Object.keys(state.holdings).length;
+      const cashRatio = totalEquity > 0 ? (state.cashIdr / totalEquity) * 100 : 100;
+      const healthScore = Math.max(40, Math.min(95, 80 + (posCount >= 2 ? 8 : -6) - fomoCount * 10));
+
+      document.getElementById("portfolioDoctorBox").innerHTML = `
+        <p><strong>Skor Kesehatan Simulasi: ${healthScore}/100</strong> • Kas tersedia: <strong>${cashRatio.toFixed(1)}%</strong></p>
+        <p><strong>Saran Alokasi:</strong> ${cashRatio < 15 ? "Sisakan kas minimal 15%–25% agar fleksibel menghadapi peluang baru." : "Porsi kas terjaga; pertimbangkan alokasi bertahap pada saham dengan sinyal positif."}</p>
+        <p><strong>Catatan Psikologi:</strong> ${fomoCount > 0 ? `Terdeteksi ${fomoCount} keputusan berlabel FOMO—utamakan rencana persentase sebelum masuk.` : "Keputusan tercatat terukur tanpa pola FOMO berlebih."}</p>
+      `;
+
+      document.getElementById("journalTableBody").innerHTML = state.journal.map(j => `
+        <tr>
+          <td>${j.time}</td>
+          <td><span class="pill ${j.type === "BUY" ? "pill-up" : "pill-down"}">${j.type}</span></td>
+          <td><strong>${j.ticker}</strong></td>
+          <td>${j.units.toLocaleString("id-ID")}</td>
+          <td>${formatIdr(j.valueIdr)}</td>
+          <td>${j.reason}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="muted" style="text-align:center; padding:18px;">Belum ada catatan transaksi.</td></tr>`;
+    }
+
+    function applyStrategyFilter(filterVal) {
+      document.getElementById("signalFilter").value = filterVal;
+      navigate("beranda");
+      renderMarketTable();
+      showToast("Filter strategi diterapkan pada daftar global.");
+    }
+
+    function saveNotifConfig() {
+      state.notif.email = document.getElementById("notifEmail").value.trim();
+      state.notif.wa = document.getElementById("notifWa").value.trim();
+      state.notif.scriptUrl = document.getElementById("appsScriptUrl").value.trim();
+      showToast("Pengaturan Gmail & WhatsApp disimpan.");
+    }
+
+    function renderNotifPage() {
+      document.getElementById("notifEmail").value = state.notif.email;
+      document.getElementById("notifWa").value = state.notif.wa;
+      document.getElementById("appsScriptUrl").value = state.notif.scriptUrl;
+      renderNotifLogs();
+    }
+
+    function renderNotifLogs() {
+      const box = document.getElementById("notifLogBox");
+      if (!state.notifLogs.length) {
+        box.innerHTML = `<p class="muted">Belum ada notifikasi yang dikirim sesi ini.</p>`;
+        return;
+      }
+      box.innerHTML = state.notifLogs.map(item => `
+        <div style="padding:10px 0; border-bottom:1px solid var(--border);">
+          <div><strong>${item.title}</strong> <span class="muted">• ${item.time}</span></div>
+          <div class="muted" style="font-size:0.82rem;">Tujuan: ${item.targets}</div>
+          <div style="margin-top:4px; font-size:0.9rem;">${item.body}</div>
+        </div>
+      `).join("");
+    }
+
+    function sendAlert(title, body) {
+      const targets = [];
+      if (state.notif.email) targets.push(`Gmail (${state.notif.email})`);
+      if (state.notif.wa) targets.push(`WA (${state.notif.wa})`);
+      const targetStr = targets.length ? targets.join(" & ") : "Antrean Penampung (Atur Gmail/WA di menu Notifikasi)";
+
+      state.notifLogs.unshift({
+        time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+        title,
+        targets: targetStr,
+        body
+      });
+
+      if (state.notif.scriptUrl) {
+        fetch(state.notif.scriptUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title,
+            body,
+            email: state.notif.email,
+            wa: state.notif.wa
+          })
+        }).catch(() => {});
+      }
+
+      renderNotifLogs();
+      showToast(`Notifikasi "${title}" diproses ke ${targetStr}.`);
+    }
+
+    function sendDetailAlert() {
+      const stock = state.stocks.find(s => s.ticker === state.selectedTicker) || state.stocks[0];
+      const msg = `${stock.name} (${stock.ticker}) | Harga: ${formatPrice(stock.price, stock.currency)} (${stock.changePct >= 0 ? "+" : ""}${stock.changePct.toFixed(2)}%) | Sinyal: ${stock.signal}. ${stock.aiReason}`;
+      sendAlert(`Analisis ${stock.ticker}`, msg);
+    }
+
+    function renderAll() {
+      renderHighlightCards();
+      renderMarketTable();
+      populateSimSelect();
+    }
+
+    renderAll();
+  </script>
 </body>
 </html>
